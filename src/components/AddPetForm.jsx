@@ -1,6 +1,5 @@
 "use client";
 
-import { handleSubmit } from "@/lib/actions";
 import {
   Button,
   FieldError,
@@ -12,8 +11,43 @@ import {
   TextArea,
   TextField,
 } from "@heroui/react";
+import toast from "react-hot-toast";
 
 const AddPetForm = () => {
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      const formData = new FormData(e.currentTarget);
+      const data = Object.fromEntries(formData.entries());
+
+      const res = await fetch("http://localhost:5000/all-pets", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+
+      const result = await res.json();
+
+      if (res.status === 409) {
+        toast.error(result.message);
+        return;
+      }
+
+      if (res.ok) {
+        toast.success("Successfully added a new pet!");
+        e.currentTarget.reset();
+      } else {
+        toast.error("Failed to add a new pet!");
+      }
+    } catch (error) {
+      toast.error("Something went wrong!");
+      console.error(error);
+    }
+  };
+
   return (
     <div className="min-h-screen w-full bg-[#faf8ef] px-4 py-10 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-5xl">
@@ -237,7 +271,7 @@ const AddPetForm = () => {
                 className="bg-[#24483d] px-8 font-medium text-white"
                 radius="sm"
               >
-                Publish Pet Listing
+                Add Pet
               </Button>
 
               <p className="text-xs text-gray-400">
