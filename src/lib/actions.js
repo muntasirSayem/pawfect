@@ -15,22 +15,22 @@ export const getPetDetails = async (params) => {
     return res.json();
 };
 
-//  add a new pet
-export const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    const formData = new FormData(e.currentTarget);
-    const data = Object.fromEntries(formData.entries());
-
-    const res = await fetch("http://localhost:5000/all-pets", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-    });
-
-    const result = await res.json();
-    toast.success('Successfully added a new pet!');
+// get adoption requests by user id
+export const getAdoptionrequestsByUserId = async (userId) => {
+    const res = await fetch(
+        `http://localhost:5000/adoption-requests/user/${userId}`
+    );
+    return res.json();
 };
 
+// cancel adoption request
+export const cancelAdoptionRequest = async (id) => {
+    const res = await fetch(
+        `http://localhost:5000/adoption-requests/${id}`,
+        {
+            method: "DELETE",
+        }
+    );
+
+    return res.json();
+};

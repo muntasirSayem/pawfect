@@ -17,7 +17,8 @@ import { useRouter } from "next/navigation";
 const AdoptionForm = ({ pet }) => {
   const router = useRouter();
   const { data: session } = authClient.useSession();
-  //adoption form submission
+
+  // adoption form submission
   const handleAdoptionSubmit = async (e) => {
     e.preventDefault();
 
@@ -33,6 +34,9 @@ const AdoptionForm = ({ pet }) => {
       const data = Object.fromEntries(formData.entries());
 
       data.petId = pet._id;
+      data.requestDate = new Date().toISOString().split("T")[0];
+      data.status = "Pending";
+      data.userId = session?.user?.id;
 
       const res = await fetch("http://localhost:5000/adoption-requests", {
         method: "POST",
@@ -60,6 +64,7 @@ const AdoptionForm = ({ pet }) => {
       console.error(error);
     }
   };
+
   return (
     <Card className="w-full p-4 sm:p-5 border border-default-200 shadow-sm rounded-2xl">
       <div className="mb-4">
@@ -73,16 +78,31 @@ const AdoptionForm = ({ pet }) => {
       </div>
 
       <Form onSubmit={handleAdoptionSubmit} className="flex flex-col gap-4">
+        <TextField name="petName" className="w-full">
+          <Label>Pet name</Label>
+          <Input value={pet.petName || ""} readOnly className="w-full" />
+        </TextField>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
           <TextField name="name" isRequired className="w-full">
             <Label>Your name</Label>
-            <Input placeholder="Your name" className="w-full" />
+            <Input
+              value={session?.user?.name || ""}
+              readOnly
+              placeholder="Your name"
+              className="w-full"
+            />
             <FieldError />
           </TextField>
 
           <TextField name="email" type="email" isRequired className="w-full">
             <Label>Email address</Label>
-            <Input placeholder="you@example.com" className="w-full" />
+            <Input
+              value={session?.user?.email || ""}
+              readOnly
+              placeholder="you@example.com"
+              className="w-full"
+            />
             <FieldError />
           </TextField>
         </div>
@@ -106,7 +126,7 @@ const AdoptionForm = ({ pet }) => {
           className="w-full bg-[#292929] text-white"
           radius="md"
         >
-          Submit adoption request
+          Adopt Now
         </Button>
 
         <p className="text-[10px] text-default-400">
