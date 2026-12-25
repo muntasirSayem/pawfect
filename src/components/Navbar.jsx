@@ -75,15 +75,25 @@ const Navbar = () => {
           {navLinks}
         </ul>
 
-        <div className="hidden md:block">
+        <div className="hidden md:block space-x-1">
           <Link href="/auth/login">
+            <Button
+              size="sm"
+              variant="primary"
+              radius="sm"
+              className="h-7 min-w-0 px-4 text-[10px] font-normal border-gray-400 bg-[#29483C]"
+            >
+              Log in
+            </Button>
+          </Link>
+          <Link href="/auth/register">
             <Button
               size="sm"
               variant="bordered"
               radius="sm"
               className="h-7 min-w-0 px-4 text-[10px] font-normal text-gray-700 border-gray-400 bg-[#eeeeee]"
             >
-              Log in
+              Register
             </Button>
           </Link>
         </div>
@@ -124,9 +134,23 @@ const Navbar = () => {
           {navLinks}
         </ul>
 
-        <div className="px-6 pb-4">
+        <div className="px-6 pb-4 space-y-1">
           <Link
             href="/auth/login"
+            onClick={() => setIsMenuOpen(false)}
+            className="block w-full"
+          >
+            <Button
+              size="sm"
+              variant="primary"
+              radius="sm"
+              className="w-full h-9 text-xs font-normal border-gray-400 bg-[#29483C]"
+            >
+              Log in
+            </Button>
+          </Link>
+          <Link
+            href="/auth/register"
             onClick={() => setIsMenuOpen(false)}
             className="block w-full"
           >
@@ -136,7 +160,7 @@ const Navbar = () => {
               radius="sm"
               className="w-full h-9 text-xs font-normal text-gray-700 border-gray-400 bg-[#eeeeee]"
             >
-              Log in
+              Register
             </Button>
           </Link>
         </div>

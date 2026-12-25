@@ -56,37 +56,38 @@ const DashboardSidebar = () => {
 
   return (
     <>
+      {/* Mobile Navbar */}
       <div className="md:hidden flex items-center justify-between bg-[#29483C] p-4 text-white">
         <button
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          aria-label="Toggle dashboard menu"
+          onClick={() => setIsMenuOpen(true)}
+          aria-label="Open dashboard menu"
           className="text-2xl"
         >
-          {isMenuOpen ? "✕" : "☰"}
+          ☰
         </button>
 
         <h2 className="text-xl font-bold">Dashboard</h2>
       </div>
 
-      <aside className="hidden md:block w-64 min-h-screen bg-[#29483C] p-5">
+      {/* Desktop Sidebar */}
+      <aside className="hidden md:block w-64 shrink-0 min-h-screen bg-[#29483C] p-5">
         <h2 className="text-xl font-bold mb-8 text-white">Dashboard</h2>
-
         <ul className="flex flex-col gap-3">{navLinks}</ul>
       </aside>
 
+      {/* Mobile Sidebar - Opens from Left */}
       {isMenuOpen && (
         <>
           <div
-            className="fixed inset-0 z-40 bg-black/50 md:hidden"
+            className="fixed inset-0 top-14 z-40 bg-black/40 md:hidden"
             onClick={() => setIsMenuOpen(false)}
           />
 
-          <aside className="fixed left-0 top-0 bottom-0 z-50 w-64 bg-[#29483C] p-5 md:hidden">
-            <div className="flex justify-between items-center mb-8 text-white">
-              <h2 className="text-xl font-bold">Dashboard</h2>
-
+          <aside className="fixed left-0 top-14 bottom-0 z-50 w-64 bg-[#29483C] p-5 shadow-xl md:hidden animate-in slide-in-from-left duration-200">
+            <div className="flex justify-end mb-6">
               <button
                 onClick={() => setIsMenuOpen(false)}
+                className="text-xl text-white"
                 aria-label="Close dashboard menu"
               >
                 ✕
