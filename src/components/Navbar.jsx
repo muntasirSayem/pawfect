@@ -11,14 +11,14 @@ const Navbar = () => {
 
   const isActive = (href) => {
     if (href === "/") return pathname === "/";
-    return pathname.startsWith(href);
+    return pathname === href || pathname.startsWith(`${href}/`);
   };
 
   const linkStyles = (href) =>
     `transition-colors duration-200 ${
       isActive(href)
         ? "text-[#24483d] border-b-2 border-[#ff684f]"
-        : "text-gray-500 hover:text-[#24483d]"
+        : "text-gray-500 hover:text-[#24483d] border-b-2 border-transparent"
     }`;
 
   const navLinks = (
@@ -37,7 +37,7 @@ const Navbar = () => {
         <Link
           href="/all-pets"
           onClick={() => setIsMenuOpen(false)}
-          className={`h-full flex items-center px-1 ${linkStyles("/pets")}`}
+          className={`h-full flex items-center px-1 ${linkStyles("/all-pets")}`}
         >
           All Pets
         </Link>
@@ -47,19 +47,9 @@ const Navbar = () => {
         <Link
           href="/my-requests"
           onClick={() => setIsMenuOpen(false)}
-          className={`h-full flex items-center px-1 ${linkStyles("/requests")}`}
+          className={`h-full flex items-center px-1 ${linkStyles("/my-requests")}`}
         >
           My Requests
-        </Link>
-      </li>
-
-      <li className="h-full">
-        <Link
-          href="/all-pets/add-pet"
-          onClick={() => setIsMenuOpen(false)}
-          className={`h-full flex items-center px-1 ${linkStyles("/add-pet")}`}
-        >
-          Add Pet
         </Link>
       </li>
     </>
@@ -68,7 +58,6 @@ const Navbar = () => {
   return (
     <nav className="relative z-50 w-full bg-white border-b border-gray-200 px-4 sm:px-6 lg:px-10">
       <div className="h-14 flex items-center justify-between">
-        {/* Logo */}
         <Link
           href="/"
           className="flex items-center gap-1.5 text-[#24483d] font-bold text-base"
@@ -77,12 +66,10 @@ const Navbar = () => {
           <span>pawfect</span>
         </Link>
 
-        {/* Desktop Navigation */}
         <ul className="hidden md:flex items-center gap-6 lg:gap-10 h-full text-[11px]">
           {navLinks}
         </ul>
 
-        {/* Desktop Login */}
         <div className="hidden md:block">
           <Link href="/auth/login">
             <Button
@@ -96,7 +83,6 @@ const Navbar = () => {
           </Link>
         </div>
 
-        {/* Mobile Menu Toggle */}
         <button
           type="button"
           onClick={() => setIsMenuOpen((prev) => !prev)}
@@ -122,7 +108,6 @@ const Navbar = () => {
         </button>
       </div>
 
-      {/* Mobile Navigation */}
       <div
         className={`md:hidden absolute top-full left-0 w-full bg-white border-b border-gray-200 shadow-md transition-all duration-200 ${
           isMenuOpen
@@ -134,7 +119,6 @@ const Navbar = () => {
           {navLinks}
         </ul>
 
-        {/* Mobile Login */}
         <div className="px-6 pb-4">
           <Link
             href="/auth/login"

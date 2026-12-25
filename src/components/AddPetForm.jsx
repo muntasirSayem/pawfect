@@ -1,5 +1,6 @@
 "use client";
 
+import { handleSubmit } from "@/lib/actions";
 import {
   Button,
   FieldError,
@@ -13,26 +14,6 @@ import {
 } from "@heroui/react";
 
 const AddPetForm = () => {
-  //  handle form submission
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    const formData = new FormData(e.currentTarget);
-    const data = Object.fromEntries(formData.entries());
-
-    const res = await fetch("http://localhost:5000/all-pets", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(data),
-    });
-
-    const result = await res.json();
-
-    console.log("Server Response:", result);
-  };
-
   return (
     <div className="min-h-screen w-full bg-[#faf8ef] px-4 py-10 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-5xl">

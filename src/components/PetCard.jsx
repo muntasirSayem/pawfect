@@ -1,0 +1,57 @@
+import { Button, Card, Chip } from "@heroui/react";
+import Image from "next/image";
+
+const PetCard = ({ pet }) => {
+  const { petName, imageUrl, breed, age, gender, location, adoptionFee } = pet;
+
+  return (
+    <Card className="w-full flex flex-col shadow-sm rounded-xl overflow-hidden p-0 border border-default-200">
+      <div className="relative w-full aspect-square overflow-hidden">
+        <Chip
+          size="sm"
+          className="absolute top-3 left-3 z-10 bg-[#F0F6ED] text-[#526B52] text-xs font-medium"
+        >
+          Available
+        </Chip>
+
+        <Image
+          src={imageUrl}
+          alt={petName}
+          width={400}
+          height={400}
+          className="w-full h-full object-cover"
+        />
+      </div>
+
+      <div className="w-full p-4">
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="text-base font-semibold text-[#26332C]">{petName}</h3>
+
+          <span className="text-xs text-default-500">{age}</span>
+        </div>
+
+        <p className="text-xs text-default-500 mt-1">{breed}</p>
+
+        <div className="flex items-center gap-2 mt-3 text-xs text-default-500">
+          <span>{gender}</span>
+          <span>·</span>
+          <span>{location}</span>
+        </div>
+
+        <p className="text-sm font-semibold text-[#315B48] mt-4">
+          {Number(adoptionFee) === 0 ? "No adoption fee" : `৳${adoptionFee}`}
+        </p>
+
+        <Button
+          size="sm"
+          radius="md"
+          className="w-full mt-4 bg-[#292929] text-white font-medium"
+        >
+          View details
+        </Button>
+      </div>
+    </Card>
+  );
+};
+
+export default PetCard;
