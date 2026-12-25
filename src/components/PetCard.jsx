@@ -1,8 +1,10 @@
+import Link from "next/link";
 import { Button, Card, Chip } from "@heroui/react";
 import Image from "next/image";
 
 const PetCard = ({ pet }) => {
-  const { petName, imageUrl, breed, age, gender, location, adoptionFee } = pet;
+  const { _id, petName, imageUrl, breed, age, gender, location, adoptionFee } =
+    pet;
 
   return (
     <Card className="w-full flex flex-col shadow-sm rounded-xl overflow-hidden p-0 border border-default-200">
@@ -42,13 +44,15 @@ const PetCard = ({ pet }) => {
           {Number(adoptionFee) === 0 ? "No adoption fee" : `৳${adoptionFee}`}
         </p>
 
-        <Button
-          size="sm"
-          radius="md"
-          className="w-full mt-4 bg-[#292929] text-white font-medium"
-        >
-          View details
-        </Button>
+        <Link href={`/all-pets/${_id}`} className="block">
+          <Button
+            size="sm"
+            radius="md"
+            className="w-full mt-4 bg-[#292929] text-white font-medium"
+          >
+            View details
+          </Button>
+        </Link>
       </div>
     </Card>
   );

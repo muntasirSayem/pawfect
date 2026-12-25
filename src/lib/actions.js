@@ -6,6 +6,13 @@ export const getAllPets = async () => {
     return res.json();
 };
 
+// get pet details by id
+export const getPetDetails = async (params) => {
+    const { id } = await params;
+    const res = await fetch(`http://localhost:5000/all-pets/${id}`);
+    return res.json();
+};
+
 //  add a new pet
 export const handleSubmit = async (e) => {
     e.preventDefault();
