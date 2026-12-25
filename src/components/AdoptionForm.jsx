@@ -1,6 +1,36 @@
-import { Button, Card, FieldError, Form, Input, Label, TextArea, TextField } from "@heroui/react";
+"use client";
 
-const AdoptionForm = () => {
+import {
+  Button,
+  Card,
+  FieldError,
+  Form,
+  Input,
+  Label,
+  TextArea,
+  TextField,
+} from "@heroui/react";
+import toast from "react-hot-toast";
+
+const AdoptionForm = ({ pet }) => {
+  //adoption form submission
+  const handleAdoptionSubmit = async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(e.currentTarget);
+    const data = Object.fromEntries(formData.entries());
+
+    const res = await fetch("http://localhost:5000/adoption-requests", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    });
+
+    const result = await res.json();
+    toast.success("Successfully requested for adoption!");
+  };
   return (
     <Card className="w-full p-4 sm:p-5 border border-default-200 shadow-sm rounded-2xl">
       <div className="mb-4">
@@ -13,11 +43,11 @@ const AdoptionForm = () => {
         </p>
       </div>
 
-      <Form className="flex flex-col gap-4">
+      <Form onSubmit={handleAdoptionSubmit} className="flex flex-col gap-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
           <TextField name="name" isRequired className="w-full">
             <Label>Your name</Label>
-            <Input placeholder="Your account name" className="w-full" />
+            <Input placeholder="Your name" className="w-full" />
             <FieldError />
           </TextField>
 
@@ -34,13 +64,12 @@ const AdoptionForm = () => {
           <FieldError />
         </TextField>
 
-        <TextField name="message" isRequired className="w-full">
+        <TextField name="message" className="w-full">
           <Label>Message to the pet owner</Label>
           <TextArea
             placeholder={`Share why you would love to adopt ${pet.petName}...`}
             className="w-full min-h-24 bg-[#F1F4EA]"
           />
-          <FieldError />
         </TextField>
 
         <Button

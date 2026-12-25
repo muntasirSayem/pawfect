@@ -1,5 +1,7 @@
 "use server";
 
+import toast from "react-hot-toast";
+
 // get all pets
 export const getAllPets = async () => {
     const res = await fetch("http://localhost:5000/all-pets");
@@ -29,6 +31,6 @@ export const handleSubmit = async (e) => {
     });
 
     const result = await res.json();
-
-    console.log("Server Response:", result);
+    toast.success('Successfully added a new pet!');
 };
+

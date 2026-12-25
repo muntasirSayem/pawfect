@@ -1,6 +1,7 @@
 import { getPetDetails } from "@/lib/actions";
 import { Card, Chip } from "@heroui/react";
 import Image from "next/image";
+import AdoptionForm from "./AdoptionForm";
 // import BookingForm from "@/components/BookingForm";
 
 const PetDetails = async ({ params }) => {
@@ -66,7 +67,9 @@ const PetDetails = async ({ params }) => {
             <div className="space-y-4 text-sm">
               <div className="flex justify-between gap-4">
                 <span className="text-default-500">Species</span>
-                <span className="font-medium text-[#26332C]">{species.toUpperCase()}</span>
+                <span className="font-medium text-[#26332C]">
+                  {species.toUpperCase()}
+                </span>
               </div>
 
               <div className="flex justify-between gap-4">
@@ -81,7 +84,9 @@ const PetDetails = async ({ params }) => {
 
               <div className="flex justify-between gap-4">
                 <span className="text-default-500">Gender</span>
-                <span className="font-medium text-[#26332C]">{gender.toUpperCase()}</span>
+                <span className="font-medium text-[#26332C]">
+                  {gender.toUpperCase()}
+                </span>
               </div>
 
               <div className="flex justify-between gap-4">
@@ -114,7 +119,7 @@ const PetDetails = async ({ params }) => {
             </div>
           </Card>
 
-          {/* <BookingForm pet={pet} /> */}
+          <AdoptionForm pet={pet} />
         </div>
       </div>
     </div>
