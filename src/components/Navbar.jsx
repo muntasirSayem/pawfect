@@ -4,6 +4,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { Button } from "@heroui/react";
 import Link from "next/link";
+import { authClient } from "@/lib/auth-client";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -12,6 +13,11 @@ const Navbar = () => {
   const isActive = (href) => {
     if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(`${href}/`);
+  };
+  const { data: session, isPending } = authClient.useSession();
+
+  const handleLogout = async () => {
+    await authClient.signOut();
   };
 
   const navLinks = (
@@ -76,26 +82,43 @@ const Navbar = () => {
         </ul>
 
         <div className="hidden md:block space-x-1">
-          <Link href="/auth/login">
+          {isPending ? (
+            <p className="text-center text-sm text-gray-500">Loading...</p>
+          ) : session ? (
             <Button
               size="sm"
-              variant="primary"
+              variant="danger"
               radius="sm"
-              className="h-7 min-w-0 px-4 text-[10px] font-normal border-gray-400 bg-[#29483C]"
+              className="h-7 min-w-0 px-4 text-[10px] font-normal"
+              onPress={handleLogout}
             >
-              Log in
+              Logout
             </Button>
-          </Link>
-          <Link href="/auth/register">
-            <Button
-              size="sm"
-              variant="bordered"
-              radius="sm"
-              className="h-7 min-w-0 px-4 text-[10px] font-normal text-gray-700 border-gray-400 bg-[#eeeeee]"
-            >
-              Register
-            </Button>
-          </Link>
+          ) : (
+            <>
+              <Link href="/auth/login">
+                <Button
+                  size="sm"
+                  variant="primary"
+                  radius="sm"
+                  className="h-7 min-w-0 px-4 text-[10px] font-normal border-gray-400 bg-[#29483C]"
+                >
+                  Log in
+                </Button>
+              </Link>
+
+              <Link href="/auth/register">
+                <Button
+                  size="sm"
+                  variant="bordered"
+                  radius="sm"
+                  className="h-7 min-w-0 px-4 text-[10px] font-normal text-gray-700 border-gray-400 bg-[#eeeeee]"
+                >
+                  Register
+                </Button>
+              </Link>
+            </>
+          )}
         </div>
 
         <button
@@ -135,34 +158,54 @@ const Navbar = () => {
         </ul>
 
         <div className="px-6 pb-4 space-y-1">
-          <Link
-            href="/auth/login"
-            onClick={() => setIsMenuOpen(false)}
-            className="block w-full"
-          >
+          {isPending ? (
+            <p className="text-center text-sm text-gray-500">Loading...</p>
+          ) : session ? (
             <Button
               size="sm"
-              variant="primary"
+              variant="danger"
               radius="sm"
-              className="w-full h-9 text-xs font-normal border-gray-400 bg-[#29483C]"
+              className="w-full h-9 text-xs font-normal"
+              onPress={() => {
+                handleLogout();
+                setIsMenuOpen(false);
+              }}
             >
-              Log in
+              Logout
             </Button>
-          </Link>
-          <Link
-            href="/auth/register"
-            onClick={() => setIsMenuOpen(false)}
-            className="block w-full"
-          >
-            <Button
-              size="sm"
-              variant="bordered"
-              radius="sm"
-              className="w-full h-9 text-xs font-normal text-gray-700 border-gray-400 bg-[#eeeeee]"
-            >
-              Register
-            </Button>
-          </Link>
+          ) : (
+            <>
+              <Link
+                href="/auth/login"
+                onClick={() => setIsMenuOpen(false)}
+                className="block w-full"
+              >
+                <Button
+                  size="sm"
+                  variant="primary"
+                  radius="sm"
+                  className="w-full h-9 text-xs font-normal border-gray-400 bg-[#29483C]"
+                >
+                  Log in
+                </Button>
+              </Link>
+
+              <Link
+                href="/auth/register"
+                onClick={() => setIsMenuOpen(false)}
+                className="block w-full"
+              >
+                <Button
+                  size="sm"
+                  variant="bordered"
+                  radius="sm"
+                  className="w-full h-9 text-xs font-normal text-gray-700 border-gray-400 bg-[#eeeeee]"
+                >
+                  Register
+                </Button>
+              </Link>
+            </>
+          )}
         </div>
       </div>
     </nav>

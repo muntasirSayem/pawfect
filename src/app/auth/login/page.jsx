@@ -1,5 +1,6 @@
 "use client";
 
+import { authClient } from "@/lib/auth-client";
 import { Eye, EyeSlash } from "@gravity-ui/icons";
 import {
   Button,
@@ -12,9 +13,29 @@ import {
 } from "@heroui/react";
 import Link from "next/link";
 import { useState } from "react";
+import toast from "react-hot-toast";
 
 const LoginPage = () => {
   const [isVisible, setIsVisible] = useState(false);
+
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const user = Object.fromEntries(formData.entries());
+
+    const { data, error } = await authClient.signIn.email({
+      email: user.email,
+      password: user.password,
+      callbackURL: "/",
+    });
+
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+
+  };
 
   return (
     <div className="w-full min-h-screen flex items-center justify-center p-4 sm:p-6">
@@ -27,7 +48,7 @@ const LoginPage = () => {
         </div>
 
         <div className="rounded-2xl border border-default-200 bg-white p-6 sm:p-8">
-          <Form className="flex flex-col gap-4">
+          <Form onSubmit={handleLogin} className="flex flex-col gap-4">
             <TextField name="email" type="email" isRequired>
               <Label>Email address</Label>
               <Input placeholder="you@example.com" className="w-full h-10" />

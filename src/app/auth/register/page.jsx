@@ -1,5 +1,6 @@
 "use client";
 
+import { authClient } from "@/lib/auth-client";
 import { Eye, EyeSlash } from "@gravity-ui/icons";
 import {
   Button,
@@ -12,9 +13,34 @@ import {
 } from "@heroui/react";
 import Link from "next/link";
 import { useState } from "react";
+import toast from "react-hot-toast";
 
 const RegisterPage = () => {
   const [isVisible, setIsVisible] = useState(false);
+
+  const handleRegister = async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const user = Object.fromEntries(formData.entries());
+
+    const { data, error } = await authClient.signUp.email({
+      name: user.name,
+      email: user.email,
+      password: user.password,
+      image: user.image,
+      callbackURL: "/",
+    });
+
+    console.log(data, error);
+
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+
+    window.location.href = "/";
+  };
 
   return (
     <div className="w-full min-h-screen flex items-center justify-center p-4 sm:p-6 my-8">
@@ -29,7 +55,7 @@ const RegisterPage = () => {
         </div>
 
         <div className="rounded-2xl border border-default-200 bg-white p-6 sm:p-8">
-          <Form className="flex flex-col gap-4">
+          <Form onSubmit={handleRegister} className="flex flex-col gap-4">
             <TextField
               name="name"
               isRequired
