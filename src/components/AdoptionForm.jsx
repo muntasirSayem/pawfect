@@ -17,19 +17,39 @@ const AdoptionForm = ({ pet }) => {
   const handleAdoptionSubmit = async (e) => {
     e.preventDefault();
 
-    const formData = new FormData(e.currentTarget);
-    const data = Object.fromEntries(formData.entries());
+    const form = e.currentTarget;
 
-    const res = await fetch("http://localhost:5000/adoption-requests", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(data),
-    });
+    try {
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
 
-    const result = await res.json();
-    toast.success("Successfully requested for adoption!");
+      data.petId = pet._id;
+
+      const res = await fetch("http://localhost:5000/adoption-requests", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+
+      const result = await res.json();
+
+      if (res.status === 409) {
+        toast.error(result.message);
+        return;
+      }
+
+      if (res.ok) {
+        toast.success("Successfully requested for adoption!");
+        form.reset();
+      } else {
+        toast.error("Failed to request for adoption!");
+      }
+    } catch (error) {
+      toast.error("Something went wrong!");
+      console.error(error);
+    }
   };
   return (
     <Card className="w-full p-4 sm:p-5 border border-default-200 shadow-sm rounded-2xl">
