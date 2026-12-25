@@ -18,6 +18,7 @@ const Navbar = () => {
 
   const handleLogout = async () => {
     await authClient.signOut();
+    window.location.href = "/";
   };
 
   const navLinks = (

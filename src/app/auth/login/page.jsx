@@ -38,7 +38,7 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="w-full min-h-screen flex items-center justify-center p-4 sm:p-6">
+    <div className="w-full min-h-screen flex items-center justify-center p-4 sm:p-6 my-8">
       <div className="w-full max-w-md">
         <div className="text-center mb-6">
           <h1 className="text-2xl font-bold text-[#29483b]">Please Log in</h1>
