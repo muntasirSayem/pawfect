@@ -55,7 +55,7 @@ const Navbar = () => {
 
       <li className="h-full">
         <Link
-          href="/add-pet"
+          href="/all-pets/add-pet"
           onClick={() => setIsMenuOpen(false)}
           className={`h-full flex items-center px-1 ${linkStyles("/add-pet")}`}
         >
