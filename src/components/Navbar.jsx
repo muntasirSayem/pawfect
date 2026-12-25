@@ -14,20 +14,17 @@ const Navbar = () => {
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
-  const linkStyles = (href) =>
-    `transition-colors duration-200 ${
-      isActive(href)
-        ? "text-[#24483d] border-b-2 border-[#ff684f]"
-        : "text-gray-500 hover:text-[#24483d] border-b-2 border-transparent"
-    }`;
-
   const navLinks = (
     <>
       <li className="h-full">
         <Link
           href="/"
           onClick={() => setIsMenuOpen(false)}
-          className={`h-full flex items-center px-1 ${linkStyles("/")}`}
+          className={`h-full flex items-center px-1 transition-colors duration-200 ${
+            isActive("/")
+              ? "text-[#24483d] border-b-2 border-[#ff684f]"
+              : "text-gray-500 hover:text-[#24483d] border-b-2 border-transparent"
+          }`}
         >
           Home
         </Link>
@@ -37,7 +34,11 @@ const Navbar = () => {
         <Link
           href="/all-pets"
           onClick={() => setIsMenuOpen(false)}
-          className={`h-full flex items-center px-1 ${linkStyles("/all-pets")}`}
+          className={`h-full flex items-center px-1 transition-colors duration-200 ${
+            isActive("/all-pets")
+              ? "text-[#24483d] border-b-2 border-[#ff684f]"
+              : "text-gray-500 hover:text-[#24483d] border-b-2 border-transparent"
+          }`}
         >
           All Pets
         </Link>
@@ -45,11 +46,15 @@ const Navbar = () => {
 
       <li className="h-full">
         <Link
-          href="/my-requests"
+          href="/dashboard"
           onClick={() => setIsMenuOpen(false)}
-          className={`h-full flex items-center px-1 ${linkStyles("/my-requests")}`}
+          className={`h-full flex items-center px-1 transition-colors duration-200 ${
+            isActive("/dashboard")
+              ? "text-[#24483d] border-b-2 border-[#ff684f]"
+              : "text-gray-500 hover:text-[#24483d] border-b-2 border-transparent"
+          }`}
         >
-          My Requests
+          Dashboard
         </Link>
       </li>
     </>
