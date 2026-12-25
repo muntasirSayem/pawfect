@@ -11,11 +11,20 @@ import {
   TextField,
 } from "@heroui/react";
 import toast from "react-hot-toast";
+import { authClient } from "@/lib/auth-client";
+import { useRouter } from "next/navigation";
 
 const AdoptionForm = ({ pet }) => {
+  const router = useRouter();
+  const { data: session } = authClient.useSession();
   //adoption form submission
   const handleAdoptionSubmit = async (e) => {
     e.preventDefault();
+
+    if (!session) {
+      router.push("/auth/login");
+      return;
+    }
 
     const form = e.currentTarget;
 
