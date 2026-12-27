@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Modal, Button } from "@heroui/react";
+import { Modal, Button, Chip } from "@heroui/react";
 import {
   getAdoptionRequestsByPetId,
   updateAdoptionRequestStatus,
@@ -15,7 +15,6 @@ const PetRequestsModal = ({ myPet }) => {
     setRequests(result);
   };
 
-  // Approve adoption request
   const handleApprove = async (id) => {
     await updateAdoptionRequestStatus(id, "Approved");
 
@@ -23,13 +22,16 @@ const PetRequestsModal = ({ myPet }) => {
     setRequests(result);
   };
 
-  // Reject adoption request
   const handleReject = async (id) => {
     await updateAdoptionRequestStatus(id, "Rejected");
 
     const result = await getAdoptionRequestsByPetId(myPet._id);
     setRequests(result);
   };
+
+  const isAlreadyApproved = requests.some(
+    (request) => request.status === "Approved",
+  );
 
   return (
     <Modal>
@@ -51,43 +53,73 @@ const PetRequestsModal = ({ myPet }) => {
 
             <Modal.Body>
               {requests.length === 0 ? (
-                <p>No adoption requests found.</p>
+                <p className="py-4 text-center text-sm text-default-500">
+                  No adoption requests found.
+                </p>
               ) : (
-                requests.map((request) => (
-                  <div
-                    key={request._id}
-                    className="rounded-lg border border-[#29483C]/15 p-3"
-                  >
-                    <h3 className="font-semibold text-[#29483C]">
-                      {request.name}
-                    </h3>
+                <div className="flex flex-col gap-3">
+                  {requests.map((request) => (
+                    <div
+                      key={request._id}
+                      className="rounded-xl border border-[#29483C]/15 bg-white p-4"
+                    >
+                      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                        <div>
+                          <h3 className="font-semibold text-[#29483C]">
+                            {request.name}
+                          </h3>
 
-                    <p className="text-sm text-default-500">{request.email}</p>
+                          <p className="mt-1 text-sm text-default-500">
+                            {request.email}
+                          </p>
 
-                    <p className="mt-2 text-sm text-default-600">
-                      Pickup Date: {request.pickupDate}
-                    </p>
+                          <p className="mt-3 text-sm text-default-600">
+                            <span className="font-medium">Pickup Date:</span>{" "}
+                            {request.pickupDate}
+                          </p>
+                        </div>
 
-                    <div className="mt-3 flex gap-2">
-                      <Button
-                        size="sm"
-                        color="success"
-                        onPress={() => handleApprove(request._id)}
-                      >
-                        Approve
-                      </Button>
+                        <div>
+                          {request.status === "Approved" ? (
+                            <Chip color="success" variant="flat" size="sm">
+                              Approved
+                            </Chip>
+                          ) : request.status === "Rejected" ? (
+                            <Chip color="danger" variant="flat" size="sm">
+                              Rejected
+                            </Chip>
+                          ) : (
+                            <Chip color="warning" variant="flat" size="sm">
+                              Pending
+                            </Chip>
+                          )}
+                        </div>
+                      </div>
 
-                      <Button
-                        size="sm"
-                        color="danger"
-                        variant="danger"
-                        onPress={() => handleReject(request._id)}
-                      >
-                        Reject
-                      </Button>
+                      {(!request.status || request.status === "Pending") &&
+                        !isAlreadyApproved && (
+                          <div className="mt-4 flex gap-2 border-t border-default-100 pt-3">
+                            <Button
+                              size="sm"
+                              color="success"
+                              onPress={() => handleApprove(request._id)}
+                            >
+                              Approve
+                            </Button>
+
+                            <Button
+                              size="sm"
+                              color="danger"
+                              variant="danger"
+                              onPress={() => handleReject(request._id)}
+                            >
+                              Reject
+                            </Button>
+                          </div>
+                        )}
                     </div>
-                  </div>
-                ))
+                  ))}
+                </div>
               )}
             </Modal.Body>
 

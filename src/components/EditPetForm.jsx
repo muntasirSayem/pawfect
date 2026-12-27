@@ -11,6 +11,8 @@ import {
   TextArea,
   TextField,
 } from "@heroui/react";
+import { ArrowLeft } from "@gravity-ui/icons";
+import Link from "next/link";
 import toast from "react-hot-toast";
 import { updatePet } from "@/lib/actions";
 
@@ -26,6 +28,7 @@ const EditPetForm = ({ pet }) => {
 
       if (result.modifiedCount > 0 || result.matchedCount > 0) {
         toast.success("Pet details updated successfully!");
+        window.location.href = "/dashboard/my-listings";
       } else {
         toast.error("Failed to update pet details!");
       }
@@ -38,6 +41,16 @@ const EditPetForm = ({ pet }) => {
   return (
     <div className="min-h-screen w-full bg-[#faf8ef] px-4 py-10 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-5xl">
+        <div className="mb-5">
+          <Link
+            href="/dashboard/my-listings"
+            aria-label="Back to My Listings"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#24483d]/15 bg-white text-[#24483d] transition hover:bg-[#24483d] hover:text-white"
+          >
+            <ArrowLeft size={20} />
+          </Link>
+        </div>
+
         <div className="mb-6">
           <h1 className="text-2xl font-bold text-[#24483d] sm:text-3xl">
             Update Pet Details
