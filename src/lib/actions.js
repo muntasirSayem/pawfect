@@ -13,6 +13,12 @@ export const getPetDetails = async (params) => {
     return res.json();
 };
 
+// Get pets for Featured Pets section
+export const getFeaturedPets = async () => {
+    const res = await fetch("http://localhost:5000/featured-pets");
+    return res.json();
+};
+
 // Update pet details
 export const updatePet = async (id, updatedPet) => {
     const res = await fetch(`http://localhost:5000/all-pets/${id}`, {
