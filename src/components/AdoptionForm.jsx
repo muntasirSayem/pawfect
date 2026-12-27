@@ -56,6 +56,7 @@ const AdoptionForm = ({ pet }) => {
       if (res.ok) {
         toast.success("Successfully requested for adoption!");
         form.reset();
+        window.location.href = "/dashboard/my-requests";
       } else {
         toast.error("Failed to request for adoption!");
       }

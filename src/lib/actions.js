@@ -1,7 +1,5 @@
 "use server";
 
-import toast from "react-hot-toast";
-
 // get all pets
 export const getAllPets = async () => {
     const res = await fetch("http://localhost:5000/all-pets");
@@ -12,6 +10,35 @@ export const getAllPets = async () => {
 export const getPetDetails = async (params) => {
     const { id } = await params;
     const res = await fetch(`http://localhost:5000/all-pets/${id}`);
+    return res.json();
+};
+
+// get pets by owner email
+export const getPetsByOwnerEmail = async (email) => {
+    const res = await fetch(
+        `http://localhost:5000/all-pets/user/${email}`
+    );
+
+    return res.json();
+};
+// get adoption requests by pet id
+export const getAdoptionRequestsByPetId = async (petId) => {
+    const res = await fetch(
+        `http://localhost:5000/adoption-requests/pet/${petId}`
+    );
+
+    return res.json();
+};
+// Update adoption request status
+export const updateAdoptionRequestStatus = async (id, status) => {
+    const res = await fetch(`http://localhost:5000/adoption-requests/${id}`, {
+        method: "PATCH",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ status }),
+    });
+
     return res.json();
 };
 
@@ -34,3 +61,5 @@ export const cancelAdoptionRequest = async (id) => {
 
     return res.json();
 };
+
+// get my listings by email
