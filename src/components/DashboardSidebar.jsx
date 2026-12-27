@@ -14,9 +14,9 @@ const DashboardSidebar = () => {
         <Link
           href="/dashboard/add-pet"
           onClick={() => setIsMenuOpen(false)}
-          className={`block rounded-lg px-4 py-3 ${
+          className={`block rounded-lg px-4 py-3 transition-all duration-200 ${
             pathname === "/dashboard/add-pet"
-              ? "bg-white text-[#29483C] font-semibold"
+              ? "bg-white text-[#29483C] font-semibold shadow-md"
               : "text-white hover:bg-white/10"
           }`}
         >
@@ -28,9 +28,9 @@ const DashboardSidebar = () => {
         <Link
           href="/dashboard/my-requests"
           onClick={() => setIsMenuOpen(false)}
-          className={`block rounded-lg px-4 py-3 ${
+          className={`block rounded-lg px-4 py-3 transition-all duration-200 ${
             pathname === "/dashboard/my-requests"
-              ? "bg-white text-[#29483C] font-semibold"
+              ? "bg-white text-[#29483C] font-semibold shadow-md"
               : "text-white hover:bg-white/10"
           }`}
         >
@@ -42,9 +42,10 @@ const DashboardSidebar = () => {
         <Link
           href="/dashboard/my-listings"
           onClick={() => setIsMenuOpen(false)}
-          className={`block rounded-lg px-4 py-3 ${
-            pathname === "/dashboard/my-listings"
-              ? "bg-white text-[#29483C] font-semibold"
+          className={`block rounded-lg px-4 py-3 transition-all duration-200 ${
+            pathname === "/dashboard/my-listings" ||
+            pathname.startsWith("/dashboard/my-listings/")
+              ? "bg-white text-[#29483C] font-semibold shadow-md"
               : "text-white hover:bg-white/10"
           }`}
         >

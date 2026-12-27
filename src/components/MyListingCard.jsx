@@ -31,9 +31,11 @@ const MyListingCard = ({ myPet }) => {
         <div className="flex flex-wrap gap-2">
           <PetRequestsModal myPet={myPet} />
 
-          <Button size="sm" color="warning" variant="flat" radius="sm">
-            Edit
-          </Button>
+          <Link href={`/dashboard/my-listings/edit/${_id}`}>
+            <Button size="sm" color="warning" variant="flat" radius="sm">
+              Edit
+            </Button>
+          </Link>
 
           <Link href={`/all-pets/${_id}`}>
             <Button size="sm" className="bg-[#29483C] text-white" radius="sm">

@@ -13,6 +13,19 @@ export const getPetDetails = async (params) => {
     return res.json();
 };
 
+// Update pet details
+export const updatePet = async (id, updatedPet) => {
+    const res = await fetch(`http://localhost:5000/all-pets/${id}`, {
+        method: "PATCH",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(updatedPet),
+    });
+
+    return res.json();
+};
+
 // get pets by owner email
 export const getPetsByOwnerEmail = async (email) => {
     const res = await fetch(
