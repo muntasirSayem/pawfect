@@ -13,7 +13,7 @@ const EditPetPage = ({ params }) => {
   return (
     <Suspense
       fallback={
-        <p className="text-sm text-default-500">Loading pet details...</p>
+        <p className="text-sm text-default-500">Loading edit form...</p>
       }
     >
       <EditPetContent params={params} />

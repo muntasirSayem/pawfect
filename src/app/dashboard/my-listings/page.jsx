@@ -11,6 +11,14 @@ const MyListings = async () => {
 
   const myPets = await getPetsByOwnerEmail(session.user.email);
 
+  const totalListings = myPets.length;
+  const availablePets = myPets.filter(
+    (pet) => pet.status === "Available"
+  ).length;
+  const adoptedPets = myPets.filter(
+    (pet) => pet.status === "Adopted"
+  ).length;
+
   return (
     <div className="w-full">
       <div className="mb-8">
@@ -18,6 +26,29 @@ const MyListings = async () => {
         <p className="mt-1 text-sm text-default-500">
           Manage the pets you have listed for adoption.
         </p>
+      </div>
+
+      <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="rounded-xl border border-[#29483C]/15 bg-white p-5">
+          <p className="text-sm text-gray-500">Total Listings</p>
+          <h2 className="mt-2 text-3xl font-bold text-[#29483C]">
+            {totalListings}
+          </h2>
+        </div>
+
+        <div className="rounded-xl border border-green-200 bg-green-50 p-5">
+          <p className="text-sm text-green-700">Available</p>
+          <h2 className="mt-2 text-3xl font-bold text-green-800">
+            {availablePets}
+          </h2>
+        </div>
+
+        <div className="rounded-xl border border-orange-200 bg-orange-50 p-5">
+          <p className="text-sm text-orange-700">Adopted</p>
+          <h2 className="mt-2 text-3xl font-bold text-orange-800">
+            {adoptedPets}
+          </h2>
+        </div>
       </div>
 
       {myPets.length === 0 ? (

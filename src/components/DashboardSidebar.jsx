@@ -67,12 +67,16 @@ const DashboardSidebar = () => {
           ☰
         </button>
 
-        <h2 className="text-xl font-bold">Dashboard</h2>
+        <h2 className="text-xl font-bold">
+          <Link href="/dashboard">Dashboard</Link>
+        </h2>
       </div>
 
       {/* Desktop Sidebar */}
       <aside className="hidden md:block w-64 shrink-0 min-h-screen bg-[#29483C] p-5">
-        <h2 className="text-xl font-bold mb-8 text-white">Dashboard</h2>
+        <h2 className="text-xl font-bold mb-8 text-white hover:opacity-90">
+          <Link href="/dashboard">Dashboard</Link>
+        </h2>
         <ul className="flex flex-col gap-3">{navLinks}</ul>
       </aside>
 
