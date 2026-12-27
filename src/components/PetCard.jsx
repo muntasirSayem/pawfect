@@ -3,17 +3,30 @@ import { Button, Card, Chip } from "@heroui/react";
 import Image from "next/image";
 
 const PetCard = ({ pet }) => {
-  const { _id, petName, imageUrl, breed, age, gender, location, adoptionFee } =
-    pet;
+  const {
+    _id,
+    petName,
+    imageUrl,
+    breed,
+    age,
+    gender,
+    location,
+    adoptionFee,
+    status,
+  } = pet;
 
   return (
     <Card className="w-full flex flex-col shadow-sm rounded-xl overflow-hidden p-0 border border-default-200">
       <div className="relative w-full aspect-square overflow-hidden">
         <Chip
           size="sm"
-          className="absolute top-3 left-3 z-10 bg-[#F0F6ED] text-[#526B52] text-xs font-medium"
+          className={`absolute top-3 left-3 z-10 text-xs font-medium ${
+            status === "Adopted"
+              ? "bg-red-100 text-red-700"
+              : "bg-[#F0F6ED] text-[#526B52]"
+          }`}
         >
-          Available
+          {status === "Adopted" ? "Adopted" : "Available"}
         </Chip>
 
         <Image

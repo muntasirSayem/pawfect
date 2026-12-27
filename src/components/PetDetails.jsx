@@ -2,7 +2,6 @@ import { getPetDetails } from "@/lib/actions";
 import { Card, Chip } from "@heroui/react";
 import Image from "next/image";
 import AdoptionForm from "./AdoptionForm";
-// import BookingForm from "@/components/BookingForm";
 
 const PetDetails = async ({ params }) => {
   const pet = await getPetDetails(params);
@@ -19,6 +18,7 @@ const PetDetails = async ({ params }) => {
     location,
     adoptionFee,
     description,
+    status,
   } = pet;
 
   return (
@@ -36,9 +36,13 @@ const PetDetails = async ({ params }) => {
 
             <Chip
               size="sm"
-              className="absolute left-4 top-4 z-10 bg-[#F0F6ED] text-[#526B52]"
+              className={`absolute left-4 top-4 z-10 ${
+                status === "Adopted"
+                  ? "bg-red-100 text-red-700"
+                  : "bg-[#F0F6ED] text-[#526B52]"
+              }`}
             >
-              Available
+              {status === "Adopted" ? "Adopted" : "Available"}
             </Chip>
           </div>
 
@@ -119,7 +123,7 @@ const PetDetails = async ({ params }) => {
             </div>
           </Card>
 
-          <AdoptionForm pet={pet} />
+          {status !== "Adopted" && <AdoptionForm pet={pet} />}
         </div>
       </div>
     </div>

@@ -12,10 +12,8 @@ import {
 } from "@heroui/react";
 import toast from "react-hot-toast";
 import { authClient } from "@/lib/auth-client";
-import { useRouter } from "next/navigation";
 
 const AdoptionForm = ({ pet }) => {
-  const router = useRouter();
   const { data: session } = authClient.useSession();
 
   // adoption form submission
@@ -23,7 +21,7 @@ const AdoptionForm = ({ pet }) => {
     e.preventDefault();
 
     if (!session) {
-      router.push("/auth/login");
+      window.location.href = "/auth/login";
       return;
     }
 
@@ -48,7 +46,7 @@ const AdoptionForm = ({ pet }) => {
 
       const result = await res.json();
 
-      if (res.status === 409) {
+      if (res.status === 403 || res.status === 409) {
         toast.error(result.message);
         return;
       }
