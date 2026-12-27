@@ -46,6 +46,7 @@ const RegisterPage = () => {
   const handleGoogleRegister = async () => {
     await authClient.signIn.social({
       provider: "google",
+      callbackURL: "/",
     });
   };
 

@@ -2,19 +2,21 @@
 
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { Button } from "@heroui/react";
+import { Avatar, Button } from "@heroui/react";
 import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const pathname = usePathname();
+
+  const { data: session, isPending } = authClient.useSession();
 
   const isActive = (href) => {
     if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(`${href}/`);
   };
-  const { data: session, isPending } = authClient.useSession();
 
   const handleLogout = async () => {
     await authClient.signOut();
@@ -50,21 +52,52 @@ const Navbar = () => {
           All Pets
         </Link>
       </li>
-
-      <li className="h-full">
-        <Link
-          href="/dashboard"
-          onClick={() => setIsMenuOpen(false)}
-          className={`h-full flex items-center px-1 transition-colors duration-200 ${
-            isActive("/dashboard")
-              ? "text-[#24483d] border-b-2 border-[#ff684f]"
-              : "text-gray-500 hover:text-[#24483d] border-b-2 border-transparent"
-          }`}
-        >
-          Dashboard
-        </Link>
-      </li>
     </>
+  );
+
+  const accountDropdown = (
+    <div className="relative">
+      <Button
+        isIconOnly
+        variant="ghost"
+        className="h-8 w-8 min-w-0"
+        onPress={() => setIsDropdownOpen((prev) => !prev)}
+      >
+        <Avatar className="rounded-lg h-8 w-8">
+          <Avatar.Image
+            alt={session?.user?.name || "User"}
+            src={session?.user?.image || ""}
+          />
+          <Avatar.Fallback className="rounded-lg">
+            {session?.user?.name?.charAt(0).toUpperCase() || "U"}
+          </Avatar.Fallback>
+        </Avatar>
+      </Button>
+
+      {isDropdownOpen && (
+        <div className="absolute right-0 top-full z-50 mt-2 w-36 rounded-lg border border-gray-200 bg-white py-1 shadow-lg">
+          <Link
+            href="/dashboard"
+            onClick={() => setIsDropdownOpen(false)}
+            className="block px-4 py-2 text-xs text-gray-700 hover:bg-gray-100"
+          >
+            Dashboard
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => {
+              setIsDropdownOpen(false);
+              handleLogout();
+              setIsMenuOpen(false);
+            }}
+            className="block w-full px-4 py-2 text-left text-xs text-red-600 hover:bg-gray-100"
+          >
+            Logout
+          </button>
+        </div>
+      )}
+    </div>
   );
 
   return (
@@ -82,19 +115,11 @@ const Navbar = () => {
           {navLinks}
         </ul>
 
-        <div className="hidden md:block space-x-1">
+        <div className="hidden md:flex items-center gap-1">
           {isPending ? (
             <p className="text-center text-sm text-gray-500">Loading...</p>
           ) : session ? (
-            <Button
-              size="sm"
-              variant="danger"
-              radius="sm"
-              className="h-7 min-w-0 px-4 text-[10px] font-normal"
-              onPress={handleLogout}
-            >
-              Logout
-            </Button>
+            accountDropdown
           ) : (
             <>
               <Link href="/auth/login">
@@ -158,22 +183,51 @@ const Navbar = () => {
           {navLinks}
         </ul>
 
-        <div className="px-6 pb-4 space-y-1">
+        <div className="px-6 pb-4 space-y-2">
           {isPending ? (
             <p className="text-center text-sm text-gray-500">Loading...</p>
           ) : session ? (
-            <Button
-              size="sm"
-              variant="danger"
-              radius="sm"
-              className="w-full h-9 text-xs font-normal"
-              onPress={() => {
-                handleLogout();
-                setIsMenuOpen(false);
-              }}
-            >
-              Logout
-            </Button>
+            <div className="relative">
+              <Button
+                isIconOnly
+                variant="ghost"
+                className="h-8 w-8 min-w-0"
+                onPress={() => setIsDropdownOpen((prev) => !prev)}
+              >
+                <Avatar className="rounded-lg h-8 w-8">
+                  <Avatar.Image
+                    alt={session?.user?.name || "User"}
+                    src={session?.user?.image || ""}
+                  />
+                  <Avatar.Fallback className="rounded-lg">
+                    {session?.user?.name?.charAt(0).toUpperCase() || "U"}
+                  </Avatar.Fallback>
+                </Avatar>
+              </Button>
+
+              {isDropdownOpen && (
+                <div className="mt-1 w-full rounded-lg border border-gray-200 bg-white py-1 shadow-sm">
+                  <Link
+                    href="/dashboard"
+                    onClick={() => {
+                      setIsDropdownOpen(false);
+                      setIsMenuOpen(false);
+                    }}
+                    className="block px-4 py-2 text-xs text-gray-700 hover:bg-gray-100"
+                  >
+                    Dashboard
+                  </Link>
+
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="block w-full px-4 py-2 text-left text-xs text-red-600 hover:bg-gray-100"
+                  >
+                    Logout
+                  </button>
+                </div>
+              )}
+            </div>
           ) : (
             <>
               <Link
