@@ -34,7 +34,13 @@ const LoginPage = () => {
       toast.error(error.message);
       return;
     }
+  };
 
+  // Handle Google login
+  const handleGoogleLogin = async () => {
+    await authClient.signIn.social({
+      provider: "google",
+    });
   };
 
   return (
@@ -113,6 +119,7 @@ const LoginPage = () => {
             <Button
               type="button"
               variant="bordered"
+              onPress={handleGoogleLogin}
               className="w-full h-10 rounded-lg border border-default-300 text-sm"
             >
               Continue with <span className="text-[#4285F4]">Google</span>

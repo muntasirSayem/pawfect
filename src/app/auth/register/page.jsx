@@ -42,6 +42,13 @@ const RegisterPage = () => {
     window.location.href = "/";
   };
 
+  // Handle Google registration
+  const handleGoogleRegister = async () => {
+    await authClient.signIn.social({
+      provider: "google",
+    });
+  };
+
   return (
     <div className="w-full min-h-screen flex items-center justify-center p-4 sm:p-6 my-8">
       <div className="w-full max-w-md">
@@ -140,6 +147,7 @@ const RegisterPage = () => {
             <Button
               type="button"
               variant="bordered"
+              onPress={handleGoogleRegister}
               className="w-full h-10 rounded-lg border border-default-300 text-sm"
             >
               Continue with <span className="text-[#4285F4]">Google</span>

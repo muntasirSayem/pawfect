@@ -12,13 +12,16 @@ import {
   TextField,
 } from "@heroui/react";
 import toast from "react-hot-toast";
+import { authClient } from "@/lib/auth-client";
 
 const AddPetForm = () => {
+  const { data: session } = authClient.useSession();
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-
+    const form = e.currentTarget;
     try {
-      const formData = new FormData(e.currentTarget);
+      const formData = new FormData(form);
       const data = Object.fromEntries(formData.entries());
 
       const res = await fetch("http://localhost:5000/all-pets", {
@@ -38,7 +41,7 @@ const AddPetForm = () => {
 
       if (res.ok) {
         toast.success("Successfully added a new pet!");
-        e.currentTarget.reset();
+        form.reset();
       } else {
         toast.error("Failed to add a new pet!");
       }
@@ -233,7 +236,12 @@ const AddPetForm = () => {
                 <FieldError />
               </TextField>
 
-              <TextField name="ownerEmail" type="email">
+              <TextField
+                key={session?.user?.email || "no-session"}
+                name="ownerEmail"
+                type="email"
+                defaultValue={session?.user?.email || ""}
+              >
                 <Label>Owner Email (Read Only)</Label>
                 <Input
                   type="email"
