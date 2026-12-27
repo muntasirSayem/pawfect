@@ -37,8 +37,8 @@ const PetRequestsModal = ({ myPet }) => {
     <Modal>
       <Button
         size="sm"
-        className="bg-[#29483C] text-white"
         radius="sm"
+        variant="secondary"
         onPress={handleOpen}
       >
         Requests

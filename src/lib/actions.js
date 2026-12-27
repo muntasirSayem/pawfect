@@ -26,6 +26,15 @@ export const updatePet = async (id, updatedPet) => {
     return res.json();
 };
 
+// Delete a pet
+export const deletePet = async (id) => {
+    const res = await fetch(`http://localhost:5000/all-pets/${id}`, {
+        method: "DELETE",
+    });
+
+    return res.json();
+};
+
 // get pets by owner email
 export const getPetsByOwnerEmail = async (email) => {
     const res = await fetch(
