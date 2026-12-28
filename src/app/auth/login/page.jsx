@@ -48,13 +48,15 @@ const LoginPage = () => {
     <div className="w-full min-h-screen flex items-center justify-center p-4 sm:p-6 my-8">
       <div className="w-full max-w-md">
         <div className="text-center mb-6">
-          <h1 className="text-2xl font-bold text-[#29483b]">Please Log in</h1>
+          <h1 className="text-2xl font-bold text-[#29483b] dark:text-white">
+            Please Log in
+          </h1>
           <p className="text-sm text-default-500 mt-1">
             A few details and you are ready to go.
           </p>
         </div>
 
-        <div className="rounded-2xl border border-default-200 bg-white p-6 sm:p-8">
+        <div className="rounded-2xl border border-default-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 sm:p-8">
           <Form onSubmit={handleLogin} className="flex flex-col gap-4">
             <TextField name="email" type="email" isRequired>
               <Label>Email address</Label>
@@ -106,7 +108,7 @@ const LoginPage = () => {
 
             <Button
               type="submit"
-              className="w-full h-10 mt-1 bg-[#292929] text-white rounded-lg"
+              className="w-full h-10 mt-1 bg-[#292929] dark:bg-[#ff684f] text-white rounded-lg"
             >
               Log in
             </Button>
@@ -121,14 +123,17 @@ const LoginPage = () => {
               type="button"
               variant="bordered"
               onPress={handleGoogleLogin}
-              className="w-full h-10 rounded-lg border border-default-300 text-sm"
+              className="w-full h-10 rounded-lg border border-default-300 dark:border-gray-600 text-sm"
             >
               Continue with <span className="text-[#4285F4]">Google</span>
             </Button>
 
-            <p className="text-center text-sm text-[#29483b]">
+            <p className="text-center text-sm text-[#29483b] dark:text-gray-300">
               Not registered?{" "}
-              <Link href="/auth/register" className="font-medium">
+              <Link
+                href="/auth/register"
+                className="font-medium dark:text-white"
+              >
                 Register
               </Link>
             </p>

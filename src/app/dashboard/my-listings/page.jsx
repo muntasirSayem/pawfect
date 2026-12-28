@@ -13,47 +13,53 @@ const MyListings = async () => {
 
   const totalListings = myPets.length;
   const availablePets = myPets.filter(
-    (pet) => pet.status === "Available"
+    (pet) => pet.status === "Available",
   ).length;
-  const adoptedPets = myPets.filter(
-    (pet) => pet.status === "Adopted"
-  ).length;
+  const adoptedPets = myPets.filter((pet) => pet.status === "Adopted").length;
 
   return (
     <div className="w-full">
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-[#29483C]">My Listings</h1>
+        <h1 className="text-2xl font-bold text-[#29483C] dark:text-white">
+          My Listings
+        </h1>
         <p className="mt-1 text-sm text-default-500">
           Manage the pets you have listed for adoption.
         </p>
       </div>
 
       <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-xl border border-[#29483C]/15 bg-white p-5">
-          <p className="text-sm text-gray-500">Total Listings</p>
-          <h2 className="mt-2 text-3xl font-bold text-[#29483C]">
+        <div className="rounded-xl border border-[#29483C]/15 dark:border-gray-700 bg-white dark:bg-gray-900 p-5">
+          <p className="text-sm text-gray-500 dark:text-gray-400">
+            Total Listings
+          </p>
+          <h2 className="mt-2 text-3xl font-bold text-[#29483C] dark:text-white">
             {totalListings}
           </h2>
         </div>
 
-        <div className="rounded-xl border border-green-200 bg-green-50 p-5">
-          <p className="text-sm text-green-700">Available</p>
-          <h2 className="mt-2 text-3xl font-bold text-green-800">
+        <div className="rounded-xl border border-green-200 dark:border-green-900 bg-green-50 dark:bg-green-950 p-5">
+          <p className="text-sm text-green-700 dark:text-green-300">
+            Available
+          </p>
+          <h2 className="mt-2 text-3xl font-bold text-green-800 dark:text-green-200">
             {availablePets}
           </h2>
         </div>
 
-        <div className="rounded-xl border border-orange-200 bg-orange-50 p-5">
-          <p className="text-sm text-orange-700">Adopted</p>
-          <h2 className="mt-2 text-3xl font-bold text-orange-800">
+        <div className="rounded-xl border border-orange-200 dark:border-orange-900 bg-orange-50 dark:bg-orange-950 p-5">
+          <p className="text-sm text-orange-700 dark:text-orange-300">
+            Adopted
+          </p>
+          <h2 className="mt-2 text-3xl font-bold text-orange-800 dark:text-orange-200">
             {adoptedPets}
           </h2>
         </div>
       </div>
 
       {myPets.length === 0 ? (
-        <div className="w-full rounded-2xl border border-[#29483C]/15 bg-white p-10 text-center">
-          <h2 className="text-lg font-semibold text-[#29483C]">
+        <div className="w-full rounded-2xl border border-[#29483C]/15 dark:border-gray-700 bg-white dark:bg-gray-900 p-10 text-center">
+          <h2 className="text-lg font-semibold text-[#29483C] dark:text-white">
             No Listings Found
           </h2>
           <p className="mt-2 text-sm text-default-500">

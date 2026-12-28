@@ -10,7 +10,7 @@ const ProfileInfo = () => {
   if (!user) return null;
 
   return (
-    <div className="mt-8 w-full max-w-2xl rounded-2xl border border-[#29483C] bg-[#29483C] p-6 shadow-sm">
+    <div className="mt-8 w-full w-full rounded-2xl border border-[#29483C] bg-[#29483C] dark:border-gray-700 dark:bg-gray-900 p-6 shadow-sm">
       <div className="mb-5">
         <h2 className="text-xl font-bold text-white">My Profile</h2>
       </div>

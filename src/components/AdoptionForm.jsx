@@ -65,9 +65,9 @@ const AdoptionForm = ({ pet }) => {
   };
 
   return (
-    <Card className="w-full p-4 sm:p-5 border border-default-200 shadow-sm rounded-2xl">
+    <Card className="w-full p-4 sm:p-5 border border-default-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-sm rounded-2xl">
       <div className="mb-4">
-        <h2 className="text-base font-semibold text-[#29483C]">
+        <h2 className="text-base font-semibold text-[#29483C] dark:text-white">
           Ready to adopt {pet.petName}?
         </h2>
 
@@ -124,13 +124,13 @@ const AdoptionForm = ({ pet }) => {
           <TextArea
             name="message"
             placeholder={`Share why you would love to adopt ${pet.petName}...`}
-            className="w-full min-h-24 bg-[#F1F4EA]"
+            className="w-full min-h-24 bg-[#F1F4EA] dark:bg-gray-800"
           />
         </TextField>
 
         <Button
           type="submit"
-          className="w-full bg-[#292929] text-white"
+          className="w-full bg-[#292929] dark:bg-[#ff684f] text-white"
           radius="md"
         >
           Adopt Now

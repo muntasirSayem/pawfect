@@ -2,7 +2,7 @@ import Link from "next/link";
 
 const Footer = () => {
   return (
-    <footer className="w-full bg-[#193f34] text-white px-5 sm:px-8 lg:px-12">
+    <footer className="w-full bg-[#193f34] dark:bg-[#080f0d] text-white px-5 sm:px-8 lg:px-12">
       <div className="max-w-7xl mx-auto">
         <div className="min-h-[90px] flex flex-col md:flex-row items-center justify-between gap-5 py-6">
           <Link
@@ -14,13 +14,7 @@ const Footer = () => {
           </Link>
 
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-[11px] text-gray-200">
-            <Link
-              href="/contact"
-              className="hover:text-white transition-colors"
-            >
-              Contact
-            </Link>
-            <span>·</span>
+            <h5 className="font-medium">Contact :</h5>
             <Link
               href="mailto:hello@pawfect.org"
               className="hover:text-white transition-colors"
@@ -50,7 +44,7 @@ const Footer = () => {
 
         <div className="border-t border-white/20 py-3">
           <p className="text-[9px] text-gray-300">
-            © 2026 Pawfect. Every pet deserves a loving home.
+            &copy; 2026 Pawfect. Every pet deserves a loving home.
           </p>
         </div>
       </div>

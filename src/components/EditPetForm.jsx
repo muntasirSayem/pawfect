@@ -39,29 +39,29 @@ const EditPetForm = ({ pet }) => {
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#faf8ef] px-4 py-10 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-5xl">
+    <div className="min-h-screen w-full bg-[#faf8ef] dark:bg-gray-950 px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full">
         <div className="mb-5">
           <Link
             href="/dashboard/my-listings"
             aria-label="Back to My Listings"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#24483d]/15 bg-white text-[#24483d] transition hover:bg-[#24483d] hover:text-white"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#24483d]/15 dark:border-gray-700 bg-white dark:bg-gray-900 text-[#24483d] dark:text-white transition hover:bg-[#24483d] hover:text-white dark:hover:bg-[#ff684f]"
           >
             <ArrowLeft size={20} />
           </Link>
         </div>
 
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-[#24483d] sm:text-3xl">
+          <h1 className="text-2xl font-bold text-[#24483d] dark:text-white sm:text-3xl">
             Update Pet Details
           </h1>
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
             Update your pet's information.
           </p>
         </div>
 
-        <div className="rounded-xl bg-white p-5 shadow-sm sm:p-8">
-          <h2 className="mb-6 border-b border-gray-100 pb-3 text-sm font-semibold text-[#24483d]">
+        <div className="rounded-xl bg-white dark:bg-gray-900 p-5 shadow-sm sm:p-8">
+          <h2 className="mb-6 border-b border-gray-100 dark:border-gray-700 pb-3 text-sm font-semibold text-[#24483d] dark:text-white">
             Basic Information
           </h2>
 
@@ -69,7 +69,7 @@ const EditPetForm = ({ pet }) => {
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <TextField name="petName" isRequired defaultValue={pet.petName}>
                 <Label>Pet Name</Label>
-                <Input className="rounded-lg border border-gray-200 px-3 py-2 text-sm" />
+                <Input className="rounded-lg border border-gray-200 dark:border-gray-700 px-3 py-2 text-sm" />
                 <FieldError />
               </TextField>
 
@@ -80,7 +80,7 @@ const EditPetForm = ({ pet }) => {
                 defaultValue={pet.species?.toLowerCase()}
               >
                 <Label>Species</Label>
-                <Select.Trigger className="flex min-h-10 w-full items-center justify-between rounded-lg border border-gray-200 px-3 py-2 text-sm">
+                <Select.Trigger className="flex min-h-10 w-full items-center justify-between rounded-lg border border-gray-200 dark:border-gray-700 px-3 py-2 text-sm">
                   <Select.Value />
                   <Select.Indicator />
                 </Select.Trigger>
@@ -108,13 +108,13 @@ const EditPetForm = ({ pet }) => {
 
               <TextField name="breed" defaultValue={pet.breed}>
                 <Label>Breed</Label>
-                <Input className="rounded-lg border border-gray-200 px-3 py-2 text-sm" />
+                <Input className="rounded-lg border border-gray-200 dark:border-gray-700 px-3 py-2 text-sm" />
                 <FieldError />
               </TextField>
 
               <TextField name="age" isRequired defaultValue={pet.age}>
                 <Label>Age</Label>
-                <Input className="rounded-lg border border-gray-200 px-3 py-2 text-sm" />
+                <Input className="rounded-lg border border-gray-200 dark:border-gray-700 px-3 py-2 text-sm" />
                 <FieldError />
               </TextField>
 
@@ -125,7 +125,7 @@ const EditPetForm = ({ pet }) => {
                 defaultValue={pet.gender?.toLowerCase()}
               >
                 <Label>Gender</Label>
-                <Select.Trigger className="flex min-h-10 w-full items-center justify-between rounded-lg border border-gray-200 px-3 py-2 text-sm">
+                <Select.Trigger className="flex min-h-10 w-full items-center justify-between rounded-lg border border-gray-200 dark:border-gray-700 px-3 py-2 text-sm">
                   <Select.Value />
                   <Select.Indicator />
                 </Select.Trigger>
@@ -144,7 +144,7 @@ const EditPetForm = ({ pet }) => {
 
               <TextField name="imageUrl" type="url" defaultValue={pet.imageUrl}>
                 <Label>Image URL</Label>
-                <Input className="rounded-lg border border-gray-200 px-3 py-2 text-sm" />
+                <Input className="rounded-lg border border-gray-200 dark:border-gray-700 px-3 py-2 text-sm" />
                 <FieldError />
               </TextField>
 
@@ -159,7 +159,7 @@ const EditPetForm = ({ pet }) => {
                 }
               >
                 <Label>Health Status</Label>
-                <Select.Trigger className="flex min-h-10 w-full items-center justify-between rounded-lg border border-gray-200 px-3 py-2 text-sm">
+                <Select.Trigger className="flex min-h-10 w-full items-center justify-between rounded-lg border border-gray-200 dark:border-gray-700 px-3 py-2 text-sm">
                   <Select.Value />
                   <Select.Indicator />
                 </Select.Trigger>
@@ -194,7 +194,7 @@ const EditPetForm = ({ pet }) => {
                   .replaceAll(" ", "-")}
               >
                 <Label>Vaccination Status</Label>
-                <Select.Trigger className="flex min-h-10 w-full items-center justify-between rounded-lg border border-gray-200 px-3 py-2 text-sm">
+                <Select.Trigger className="flex min-h-10 w-full items-center justify-between rounded-lg border border-gray-200 dark:border-gray-700 px-3 py-2 text-sm">
                   <Select.Value />
                   <Select.Indicator />
                 </Select.Trigger>
@@ -222,7 +222,7 @@ const EditPetForm = ({ pet }) => {
 
               <TextField name="location" isRequired defaultValue={pet.location}>
                 <Label>Location</Label>
-                <Input className="rounded-lg border border-gray-200 px-3 py-2 text-sm" />
+                <Input className="rounded-lg border border-gray-200 dark:border-gray-700 px-3 py-2 text-sm" />
                 <FieldError />
               </TextField>
 
@@ -234,7 +234,7 @@ const EditPetForm = ({ pet }) => {
                 <Label>Adoption Fee (৳)</Label>
                 <Input
                   min="0"
-                  className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
+                  className="rounded-lg border border-gray-200 dark:border-gray-700 px-3 py-2 text-sm"
                 />
                 <FieldError />
               </TextField>
@@ -248,7 +248,7 @@ const EditPetForm = ({ pet }) => {
                 <Input
                   type="email"
                   readOnly
-                  className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
+                  className="rounded-lg border border-gray-200 dark:border-gray-700 px-3 py-2 text-sm"
                 />
                 <FieldError />
               </TextField>
@@ -262,16 +262,16 @@ const EditPetForm = ({ pet }) => {
               <Label>Description</Label>
               <TextArea
                 rows={4}
-                className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-gray-200 dark:border-gray-700 px-3 py-2 text-sm"
               />
               <FieldError />
             </TextField>
 
-            <div className="rounded-lg bg-[#f0f4eb] p-4">
-              <p className="text-xs font-semibold text-[#24483d]">
+            <div className="rounded-lg bg-[#f0f4eb] dark:bg-gray-800 p-4">
+              <p className="text-xs font-semibold text-[#24483d] dark:text-white">
                 Pet Adoption Notice
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-gray-600">
+              <p className="mt-1 text-xs leading-relaxed text-gray-600 dark:text-gray-400">
                 Please provide accurate pet details. Make sure all information
                 is correct before updating your listing.
               </p>
@@ -280,13 +280,13 @@ const EditPetForm = ({ pet }) => {
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <Button
                 type="submit"
-                className="bg-[#24483d] px-8 font-medium text-white"
+                className="bg-[#24483d] dark:bg-[#ff684f] px-8 font-medium text-white"
                 radius="sm"
               >
                 Update Pet
               </Button>
 
-              <p className="text-xs text-gray-400">
+              <p className="text-xs text-gray-400 dark:text-gray-500">
                 Make sure all required fields are completed.
               </p>
             </div>

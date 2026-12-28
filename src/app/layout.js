@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ThemeProviders from "@/components/ThemeProviders";
 import { Suspense } from "react";
 import { Toaster } from "react-hot-toast";
 
@@ -24,16 +25,20 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
-        <Toaster></Toaster>
+        <ThemeProviders>
+          <Toaster />
 
-        <Suspense fallback={<div className="h-16" />}>
-          <Navbar />
-        </Suspense>        <main>
-          {children}
-        </main>
-        <Footer></Footer>
+          <Suspense fallback={<div className="h-16" />}>
+            <Navbar />
+          </Suspense>
+
+          <main>{children}</main>
+
+          <Footer />
+        </ThemeProviders>
       </body>
     </html>
   );

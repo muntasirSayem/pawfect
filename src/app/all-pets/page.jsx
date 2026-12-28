@@ -8,7 +8,7 @@ const PetList = async () => {
 
   return (
     <>
-      <p className="mb-4 text-xs text-gray-500">
+      <p className="mb-4 text-xs text-gray-500 dark:text-gray-400">
         Showing {pets.length} lovely pets.
       </p>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -22,18 +22,18 @@ const PetList = async () => {
 
 const AllPetsPage = () => {
   return (
-    <div className="min-h-screen bg-[#faf8ef] px-4 py-10 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#faf8ef] dark:bg-gray-950 px-4 py-10 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
         <div className="mb-8">
           <p className="mb-2 text-xs font-medium uppercase tracking-wider text-[#c18b55]">
             Find Your Companion
           </p>
 
-          <h1 className="text-2xl font-bold text-[#24483d] sm:text-3xl">
+          <h1 className="text-2xl font-bold text-[#24483d] dark:text-white sm:text-3xl">
             Pets looking for a home
           </h1>
 
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
             Find your perfect companion and give them a loving home.
           </p>
         </div>

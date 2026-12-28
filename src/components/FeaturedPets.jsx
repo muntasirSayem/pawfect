@@ -5,10 +5,12 @@ const FeaturedPets = async () => {
   const featuredPets = await getFeaturedPets();
 
   return (
-    <section className="bg-[#faf8ef] px-4 py-16 sm:px-6 lg:px-8">
+    <section className="bg-[#faf8ef] dark:bg-gray-950 px-4 py-16 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 text-center">
-          <h2 className="text-3xl font-bold text-[#29483C]">Featured Pets</h2>
+          <h2 className="text-3xl font-bold text-[#29483C] dark:text-white">
+            Featured Pets
+          </h2>
           <p className="mt-2 text-sm text-default-500">
             Meet our newest friends looking for a loving home.
           </p>

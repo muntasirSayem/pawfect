@@ -41,9 +41,11 @@ const PetRequestsModal = ({ myPet }) => {
 
       <Modal.Backdrop>
         <Modal.Container>
-          <Modal.Dialog>
+          <Modal.Dialog className="bg-white dark:bg-gray-900">
             <Modal.Header>
-              <Modal.Heading>Adoption Requests - {myPet.petName}</Modal.Heading>
+              <Modal.Heading className="text-[#29483C] dark:text-white">
+                Adoption Requests - {myPet.petName}
+              </Modal.Heading>
             </Modal.Header>
 
             <Modal.Body>
@@ -56,11 +58,11 @@ const PetRequestsModal = ({ myPet }) => {
                   {requests.map((request) => (
                     <div
                       key={request._id}
-                      className="rounded-xl border border-[#29483C]/15 bg-white p-4"
+                      className="rounded-xl border border-[#29483C]/15 dark:border-gray-700 bg-white dark:bg-gray-800 p-4"
                     >
                       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                         <div className="w-full">
-                          <h3 className="font-semibold text-[#29483C]">
+                          <h3 className="font-semibold text-[#29483C] dark:text-white">
                             {request.name}
                           </h3>
 
@@ -73,7 +75,7 @@ const PetRequestsModal = ({ myPet }) => {
                             {request.pickupDate}
                           </p>
                           {request.message ? (
-                            <p className="mt-1 text-sm p-0.5 rounded bg-gray-100">
+                            <p className="mt-1 text-sm p-0.5 rounded bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200">
                               {request.message}
                             </p>
                           ) : null}
@@ -98,7 +100,7 @@ const PetRequestsModal = ({ myPet }) => {
 
                       {(!request.status || request.status === "Pending") &&
                         !isAlreadyApproved && (
-                          <div className="mt-4 flex gap-2 border-t border-default-100 pt-3">
+                          <div className="mt-4 flex gap-2 border-t border-default-100 dark:border-gray-700 pt-3">
                             <Button
                               size="sm"
                               color="success"

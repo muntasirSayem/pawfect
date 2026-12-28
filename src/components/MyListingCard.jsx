@@ -27,7 +27,7 @@ const MyListingCard = ({ myPet }) => {
   if (isDeleted) return null;
 
   return (
-    <Card className="w-full rounded-lg border border-[#29483C]/15 bg-white px-4 py-3 shadow-sm">
+    <Card className="w-full rounded-lg border border-[#29483C]/15 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 shadow-sm">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-4 sm:w-1/3">
           <Image
@@ -39,7 +39,7 @@ const MyListingCard = ({ myPet }) => {
           />
 
           <div>
-            <h2 className="text-base font-semibold text-[#29483C]">
+            <h2 className="text-base font-semibold text-[#29483C] dark:text-white">
               {petName}
             </h2>
             <p className="text-sm text-default-500">
@@ -58,7 +58,11 @@ const MyListingCard = ({ myPet }) => {
           </Link>
 
           <Link href={`/all-pets/${_id}`}>
-            <Button size="sm" className="bg-[#29483C] text-white" radius="sm">
+            <Button
+              size="sm"
+              className="bg-[#29483C] dark:bg-[#ff684f] text-white"
+              radius="sm"
+            >
               View
             </Button>
           </Link>

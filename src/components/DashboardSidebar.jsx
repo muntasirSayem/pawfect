@@ -16,7 +16,7 @@ const DashboardSidebar = () => {
           onClick={() => setIsMenuOpen(false)}
           className={`block rounded-lg px-4 py-3 transition-all duration-200 ${
             pathname === "/dashboard/add-pet"
-              ? "bg-white text-[#29483C] font-semibold shadow-md"
+              ? "bg-white dark:bg-gray-200 text-[#29483C] font-semibold shadow-md"
               : "text-white hover:bg-white/10"
           }`}
         >
@@ -30,7 +30,7 @@ const DashboardSidebar = () => {
           onClick={() => setIsMenuOpen(false)}
           className={`block rounded-lg px-4 py-3 transition-all duration-200 ${
             pathname === "/dashboard/my-requests"
-              ? "bg-white text-[#29483C] font-semibold shadow-md"
+              ? "bg-white dark:bg-gray-200 text-[#29483C] font-semibold shadow-md"
               : "text-white hover:bg-white/10"
           }`}
         >
@@ -45,7 +45,7 @@ const DashboardSidebar = () => {
           className={`block rounded-lg px-4 py-3 transition-all duration-200 ${
             pathname === "/dashboard/my-listings" ||
             pathname.startsWith("/dashboard/my-listings/")
-              ? "bg-white text-[#29483C] font-semibold shadow-md"
+              ? "bg-white dark:bg-gray-200 text-[#29483C] font-semibold shadow-md"
               : "text-white hover:bg-white/10"
           }`}
         >
@@ -58,7 +58,7 @@ const DashboardSidebar = () => {
   return (
     <>
       {/* Mobile Navbar */}
-      <div className="md:hidden flex items-center justify-between bg-[#29483C] p-4 text-white">
+      <div className="md:hidden flex items-center justify-between bg-[#29483C] dark:bg-gray-900 p-4 text-white">
         <button
           onClick={() => setIsMenuOpen(true)}
           aria-label="Open dashboard menu"
@@ -73,7 +73,7 @@ const DashboardSidebar = () => {
       </div>
 
       {/* Desktop Sidebar */}
-      <aside className="hidden md:block w-64 shrink-0 min-h-screen bg-[#29483C] p-5">
+      <aside className="hidden md:block w-64 shrink-0 min-h-screen bg-[#29483C] dark:bg-gray-900 p-5">
         <h2 className="text-xl font-bold mb-8 text-white hover:opacity-90">
           <Link href="/dashboard">Dashboard</Link>
         </h2>
@@ -88,7 +88,7 @@ const DashboardSidebar = () => {
             onClick={() => setIsMenuOpen(false)}
           />
 
-          <aside className="fixed left-0 top-14 bottom-0 z-50 w-64 bg-[#29483C] p-5 shadow-xl md:hidden animate-in slide-in-from-left duration-200">
+          <aside className="fixed left-0 top-14 bottom-0 z-50 w-64 bg-[#29483C] dark:bg-gray-900 p-5 shadow-xl md:hidden animate-in slide-in-from-left duration-200">
             <div className="flex justify-end mb-6">
               <button
                 onClick={() => setIsMenuOpen(false)}

@@ -16,7 +16,7 @@ const PetCard = ({ pet }) => {
   } = pet;
 
   return (
-    <Card className="w-full flex flex-col shadow-sm rounded-xl overflow-hidden p-0 border border-default-200">
+    <Card className="w-full flex flex-col shadow-sm rounded-xl overflow-hidden p-0 border border-default-200 bg-white dark:bg-gray-900">
       <div className="relative w-full aspect-square overflow-hidden">
         <Chip
           size="sm"
@@ -40,7 +40,9 @@ const PetCard = ({ pet }) => {
 
       <div className="w-full p-4">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-base font-semibold text-[#26332C]">{petName}</h3>
+          <h3 className="text-base font-semibold text-[#26332C] dark:text-white">
+            {petName}
+          </h3>
 
           <span className="text-xs text-default-500">{age}</span>
         </div>
@@ -53,7 +55,7 @@ const PetCard = ({ pet }) => {
           <span>{location}</span>
         </div>
 
-        <p className="text-sm font-semibold text-[#315B48] mt-4">
+        <p className="text-sm font-semibold text-[#315B48] dark:text-green-400 mt-4">
           {Number(adoptionFee) === 0 ? "No adoption fee" : `৳${adoptionFee}`}
         </p>
 
@@ -61,7 +63,7 @@ const PetCard = ({ pet }) => {
           <Button
             size="sm"
             radius="md"
-            className="w-full mt-4 bg-[#292929] text-white font-medium"
+            className="w-full mt-4 bg-[#292929] dark:bg-[#ff684f] text-white font-medium"
           >
             View details
           </Button>

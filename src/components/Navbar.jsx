@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Avatar, Button } from "@heroui/react";
 import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
+import ThemeToggle from "./ThemeToggle";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -31,8 +32,8 @@ const Navbar = () => {
           onClick={() => setIsMenuOpen(false)}
           className={`h-full flex items-center px-1 transition-colors duration-200 ${
             isActive("/")
-              ? "text-[#24483d] border-b-2 border-[#ff684f]"
-              : "text-gray-500 hover:text-[#24483d] border-b-2 border-transparent"
+              ? "text-[#24483d] dark:text-white border-b-2 border-[#ff684f]"
+              : "text-gray-500 dark:text-gray-400 hover:text-[#24483d] dark:hover:text-white border-b-2 border-transparent"
           }`}
         >
           Home
@@ -45,8 +46,8 @@ const Navbar = () => {
           onClick={() => setIsMenuOpen(false)}
           className={`h-full flex items-center px-1 transition-colors duration-200 ${
             isActive("/all-pets")
-              ? "text-[#24483d] border-b-2 border-[#ff684f]"
-              : "text-gray-500 hover:text-[#24483d] border-b-2 border-transparent"
+              ? "text-[#24483d] dark:text-white border-b-2 border-[#ff684f]"
+              : "text-gray-500 dark:text-gray-400 hover:text-[#24483d] dark:hover:text-white border-b-2 border-transparent"
           }`}
         >
           All Pets
@@ -75,11 +76,11 @@ const Navbar = () => {
       </Button>
 
       {isDropdownOpen && (
-        <div className="absolute right-0 top-full z-50 mt-2 w-36 rounded-lg border border-gray-200 bg-white py-1 shadow-lg">
+        <div className="absolute right-0 top-full z-50 mt-2 w-36 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 py-1 shadow-lg">
           <Link
             href="/dashboard"
             onClick={() => setIsDropdownOpen(false)}
-            className="block px-4 py-2 text-xs text-gray-700 hover:bg-gray-100"
+            className="block px-4 py-2 text-xs text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800"
           >
             Dashboard
           </Link>
@@ -91,7 +92,7 @@ const Navbar = () => {
               handleLogout();
               setIsMenuOpen(false);
             }}
-            className="block w-full px-4 py-2 text-left text-xs text-red-600 hover:bg-gray-100"
+            className="block w-full px-4 py-2 text-left text-xs text-red-600 hover:bg-gray-100 dark:hover:bg-gray-800"
           >
             Logout
           </button>
@@ -101,11 +102,11 @@ const Navbar = () => {
   );
 
   return (
-    <nav className="relative z-50 w-full bg-white border-b border-gray-200 px-4 sm:px-6 lg:px-10">
+    <nav className="relative z-50 w-full bg-white dark:bg-gray-950 border-b border-gray-200 dark:border-gray-800 px-4 sm:px-6 lg:px-10">
       <div className="h-14 flex items-center justify-between">
         <Link
           href="/"
-          className="flex items-center gap-1.5 text-[#24483d] font-bold text-base"
+          className="flex items-center gap-1.5 text-[#24483d] dark:text-white font-bold text-base"
         >
           <span className="text-lg">🐾</span>
           <span>pawfect</span>
@@ -117,7 +118,9 @@ const Navbar = () => {
 
         <div className="hidden md:flex items-center gap-1">
           {isPending ? (
-            <p className="text-center text-sm text-gray-500">Loading...</p>
+            <p className="text-center text-sm text-gray-500 dark:text-gray-400">
+              Loading...
+            </p>
           ) : session ? (
             accountDropdown
           ) : (
@@ -138,34 +141,35 @@ const Navbar = () => {
                   size="sm"
                   variant="bordered"
                   radius="sm"
-                  className="h-7 min-w-0 px-4 text-[10px] font-normal text-gray-700 border-gray-400 bg-[#eeeeee]"
+                  className="h-7 min-w-0 px-4 text-[10px] font-normal text-gray-700 dark:text-gray-200 border-gray-400 dark:border-gray-600 bg-[#eeeeee] dark:bg-gray-800"
                 >
                   Register
                 </Button>
               </Link>
             </>
           )}
+          <ThemeToggle />
         </div>
 
         <button
           type="button"
           onClick={() => setIsMenuOpen((prev) => !prev)}
-          className="md:hidden flex flex-col justify-center items-center gap-1.5 w-9 h-9 rounded-md hover:bg-gray-100 transition-colors"
+          className="md:hidden flex flex-col justify-center items-center gap-1.5 w-9 h-9 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
           aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMenuOpen}
         >
           <span
-            className={`w-5 h-0.5 bg-[#24483d] transition-all duration-200 ${
+            className={`w-5 h-0.5 bg-[#24483d] dark:bg-white transition-all duration-200 ${
               isMenuOpen ? "translate-y-2 rotate-45" : ""
             }`}
           />
           <span
-            className={`w-5 h-0.5 bg-[#24483d] transition-all duration-200 ${
+            className={`w-5 h-0.5 bg-[#24483d] dark:bg-white transition-all duration-200 ${
               isMenuOpen ? "opacity-0" : ""
             }`}
           />
           <span
-            className={`w-5 h-0.5 bg-[#24483d] transition-all duration-200 ${
+            className={`w-5 h-0.5 bg-[#24483d] dark:bg-white transition-all duration-200 ${
               isMenuOpen ? "-translate-y-2 -rotate-45" : ""
             }`}
           />
@@ -173,19 +177,21 @@ const Navbar = () => {
       </div>
 
       <div
-        className={`md:hidden absolute top-full left-0 w-full bg-white border-b border-gray-200 shadow-md transition-all duration-200 ${
+        className={`md:hidden absolute top-full left-0 w-full bg-white dark:bg-gray-950 border-b border-gray-200 dark:border-gray-800 shadow-md transition-all duration-200 ${
           isMenuOpen
             ? "visible opacity-100 translate-y-0"
             : "invisible opacity-0 -translate-y-2 pointer-events-none"
         }`}
       >
-        <ul className="flex flex-col px-6 py-3 text-sm text-gray-600">
+        <ul className="flex flex-col px-6 py-3 text-sm text-gray-600 dark:text-gray-300">
           {navLinks}
         </ul>
 
         <div className="px-6 pb-4 space-y-2">
           {isPending ? (
-            <p className="text-center text-sm text-gray-500">Loading...</p>
+            <p className="text-center text-sm text-gray-500 dark:text-gray-400">
+              Loading...
+            </p>
           ) : session ? (
             <div className="relative">
               <Button
@@ -206,14 +212,14 @@ const Navbar = () => {
               </Button>
 
               {isDropdownOpen && (
-                <div className="mt-1 w-full rounded-lg border border-gray-200 bg-white py-1 shadow-sm">
+                <div className="mt-1 w-full rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 py-1 shadow-sm">
                   <Link
                     href="/dashboard"
                     onClick={() => {
                       setIsDropdownOpen(false);
                       setIsMenuOpen(false);
                     }}
-                    className="block px-4 py-2 text-xs text-gray-700 hover:bg-gray-100"
+                    className="block px-4 py-2 text-xs text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800"
                   >
                     Dashboard
                   </Link>
@@ -221,7 +227,7 @@ const Navbar = () => {
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="block w-full px-4 py-2 text-left text-xs text-red-600 hover:bg-gray-100"
+                    className="block w-full px-4 py-2 text-left text-xs text-red-600 hover:bg-gray-100 dark:hover:bg-gray-800"
                   >
                     Logout
                   </button>
@@ -254,13 +260,14 @@ const Navbar = () => {
                   size="sm"
                   variant="bordered"
                   radius="sm"
-                  className="w-full h-9 text-xs font-normal text-gray-700 border-gray-400 bg-[#eeeeee]"
+                  className="w-full h-9 text-xs font-normal text-gray-700 dark:text-gray-200 border-gray-400 dark:border-gray-600 bg-[#eeeeee] dark:bg-gray-800"
                 >
                   Register
                 </Button>
               </Link>
             </>
           )}
+          <ThemeToggle />
         </div>
       </div>
     </nav>
