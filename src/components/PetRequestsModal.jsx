@@ -35,12 +35,7 @@ const PetRequestsModal = ({ myPet }) => {
 
   return (
     <Modal>
-      <Button
-        size="sm"
-        radius="sm"
-        variant="secondary"
-        onPress={handleOpen}
-      >
+      <Button size="sm" radius="sm" variant="secondary" onPress={handleOpen}>
         Requests
       </Button>
 
@@ -64,7 +59,7 @@ const PetRequestsModal = ({ myPet }) => {
                       className="rounded-xl border border-[#29483C]/15 bg-white p-4"
                     >
                       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                        <div>
+                        <div className="w-full">
                           <h3 className="font-semibold text-[#29483C]">
                             {request.name}
                           </h3>
@@ -73,10 +68,15 @@ const PetRequestsModal = ({ myPet }) => {
                             {request.email}
                           </p>
 
-                          <p className="mt-3 text-sm text-default-600">
+                          <p className="mt-1 text-sm text-default-600">
                             <span className="font-medium">Pickup Date:</span>{" "}
                             {request.pickupDate}
                           </p>
+                          {request.message ? (
+                            <p className="mt-1 text-sm p-0.5 rounded bg-gray-100">
+                              {request.message}
+                            </p>
+                          ) : null}
                         </div>
 
                         <div>

@@ -79,13 +79,19 @@ const AdoptionForm = ({ pet }) => {
       <Form onSubmit={handleAdoptionSubmit} className="flex flex-col gap-4">
         <TextField name="petName" className="w-full">
           <Label>Pet name</Label>
-          <Input value={pet.petName || ""} readOnly className="w-full" />
+          <Input
+            name="petName"
+            value={pet.petName || ""}
+            readOnly
+            className="w-full"
+          />
         </TextField>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
           <TextField name="name" isRequired className="w-full">
             <Label>Your name</Label>
             <Input
+              name="name"
               value={session?.user?.name || ""}
               readOnly
               placeholder="Your name"
@@ -97,6 +103,7 @@ const AdoptionForm = ({ pet }) => {
           <TextField name="email" type="email" isRequired className="w-full">
             <Label>Email address</Label>
             <Input
+              name="email"
               value={session?.user?.email || ""}
               readOnly
               placeholder="you@example.com"
@@ -108,13 +115,14 @@ const AdoptionForm = ({ pet }) => {
 
         <TextField name="pickupDate" isRequired className="w-full">
           <Label>Pickup date</Label>
-          <Input type="date" className="w-full" />
+          <Input name="pickupDate" type="date" className="w-full" />
           <FieldError />
         </TextField>
 
         <TextField name="message" className="w-full">
           <Label>Message to the pet owner</Label>
           <TextArea
+            name="message"
             placeholder={`Share why you would love to adopt ${pet.petName}...`}
             className="w-full min-h-24 bg-[#F1F4EA]"
           />

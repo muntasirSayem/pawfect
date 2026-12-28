@@ -1,15 +1,32 @@
 "use server";
 
+import { headers } from "next/headers";
+import { auth } from "@/lib/auth";
+
+// Get JWT token
+const getAuthToken = async () => {
+    const { token } = await auth.api.getToken({
+        headers: await headers(),
+    });
+
+    return token;
+};
+
 // get all pets
 export const getAllPets = async () => {
-    const res = await fetch("http://localhost:5000/all-pets");
+    const res = await fetch("http://localhost:5000/all-pets", {
+    });
     return res.json();
 };
 
 // get pet details by id
 export const getPetDetails = async (params) => {
     const { id } = await params;
-    const res = await fetch(`http://localhost:5000/all-pets/${id}`);
+    const res = await fetch(`http://localhost:5000/all-pets/${id}`, {
+        headers: {
+            authorization: `Bearer ${await getAuthToken()}`,
+        }
+    });
     return res.json();
 };
 
@@ -41,18 +58,26 @@ export const deletePet = async (id) => {
     return res.json();
 };
 
-// get pets by owner email
+// get pets by owner email - My Listings
 export const getPetsByOwnerEmail = async (email) => {
     const res = await fetch(
-        `http://localhost:5000/all-pets/user/${email}`
+        `http://localhost:5000/all-pets/user/${email}`, {
+        headers: {
+            authorization: `Bearer ${await getAuthToken()}`,
+        }
+    }
     );
 
     return res.json();
 };
-// get adoption requests by pet id
+// get adoption requests by pet id - Requests for one pet
 export const getAdoptionRequestsByPetId = async (petId) => {
     const res = await fetch(
-        `http://localhost:5000/adoption-requests/pet/${petId}`
+        `http://localhost:5000/adoption-requests/pet/${petId}`, {
+        headers: {
+            authorization: `Bearer ${await getAuthToken()}`,
+        }
+    }
     );
 
     return res.json();
@@ -70,10 +95,14 @@ export const updateAdoptionRequestStatus = async (id, status) => {
     return res.json();
 };
 
-// get adoption requests by user id
+// get adoption requests by user id - My Requests
 export const getAdoptionrequestsByUserId = async (userId) => {
     const res = await fetch(
-        `http://localhost:5000/adoption-requests/user/${userId}`
+        `http://localhost:5000/adoption-requests/user/${userId}`, {
+        headers: {
+            authorization: `Bearer ${await getAuthToken()}`,
+        }
+    }
     );
     return res.json();
 };
@@ -90,4 +119,3 @@ export const cancelAdoptionRequest = async (id) => {
     return res.json();
 };
 
-// get my listings by email
