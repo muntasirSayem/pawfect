@@ -3,6 +3,9 @@
 import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 
+// Production and local backend URL
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+
 // Get JWT token
 export const getAuthToken = async () => {
     const { token } = await auth.api.getToken({
@@ -12,33 +15,34 @@ export const getAuthToken = async () => {
     return token;
 };
 
-// get all pets
+// Get all pets
 export const getAllPets = async () => {
-    const res = await fetch("http://localhost:5000/all-pets", {
-    });
+    const res = await fetch(`${API_URL}/all-pets`);
     return res.json();
 };
 
-// get pet details by id
+// Get pet details by id
 export const getPetDetails = async (params) => {
     const { id } = await params;
-    const res = await fetch(`http://localhost:5000/all-pets/${id}`, {
+
+    const res = await fetch(`${API_URL}/all-pets/${id}`, {
         headers: {
             authorization: `Bearer ${await getAuthToken()}`,
         }
     });
+
     return res.json();
 };
 
 // Get pets for Featured Pets section
 export const getFeaturedPets = async () => {
-    const res = await fetch("http://localhost:5000/featured-pets");
+    const res = await fetch(`${API_URL}/featured-pets`);
     return res.json();
 };
 
 // Update pet details
 export const updatePet = async (id, updatedPet) => {
-    const res = await fetch(`http://localhost:5000/all-pets/${id}`, {
+    const res = await fetch(`${API_URL}/all-pets/${id}`, {
         method: "PATCH",
         headers: {
             "Content-Type": "application/json",
@@ -52,7 +56,7 @@ export const updatePet = async (id, updatedPet) => {
 
 // Delete a pet
 export const deletePet = async (id) => {
-    const res = await fetch(`http://localhost:5000/all-pets/${id}`, {
+    const res = await fetch(`${API_URL}/all-pets/${id}`, {
         method: "DELETE",
         headers: {
             authorization: `Bearer ${await getAuthToken()}`,
@@ -62,33 +66,31 @@ export const deletePet = async (id) => {
     return res.json();
 };
 
-// get pets by owner email - My Listings
+// Get pets by owner email - My Listings
 export const getPetsByOwnerEmail = async (email) => {
-    const res = await fetch(
-        `http://localhost:5000/all-pets/user/${email}`, {
+    const res = await fetch(`${API_URL}/all-pets/user/${email}`, {
         headers: {
             authorization: `Bearer ${await getAuthToken()}`,
         }
-    }
-    );
+    });
 
     return res.json();
 };
-// get adoption requests by pet id - Requests for one pet
+
+// Get adoption requests by pet id - Requests for one pet
 export const getAdoptionRequestsByPetId = async (petId) => {
-    const res = await fetch(
-        `http://localhost:5000/adoption-requests/pet/${petId}`, {
+    const res = await fetch(`${API_URL}/adoption-requests/pet/${petId}`, {
         headers: {
             authorization: `Bearer ${await getAuthToken()}`,
         }
-    }
-    );
+    });
 
     return res.json();
 };
+
 // Update adoption request status
 export const updateAdoptionRequestStatus = async (id, status) => {
-    const res = await fetch(`http://localhost:5000/adoption-requests/${id}`, {
+    const res = await fetch(`${API_URL}/adoption-requests/${id}`, {
         method: "PATCH",
         headers: {
             "Content-Type": "application/json",
@@ -100,36 +102,32 @@ export const updateAdoptionRequestStatus = async (id, status) => {
     return res.json();
 };
 
-// get adoption requests by user id - My Requests
+// Get adoption requests by user id - My Requests
 export const getAdoptionrequestsByUserId = async (userId) => {
-    const res = await fetch(
-        `http://localhost:5000/adoption-requests/user/${userId}`, {
+    const res = await fetch(`${API_URL}/adoption-requests/user/${userId}`, {
         headers: {
             authorization: `Bearer ${await getAuthToken()}`,
         }
-    }
-    );
+    });
+
     return res.json();
 };
 
-// cancel adoption request
+// Cancel adoption request
 export const cancelAdoptionRequest = async (id) => {
-    const res = await fetch(
-        `http://localhost:5000/adoption-requests/${id}`,
-        {
-            method: "DELETE",
-            headers: {
-                authorization: `Bearer ${await getAuthToken()}`,
-            }
+    const res = await fetch(`${API_URL}/adoption-requests/${id}`, {
+        method: "DELETE",
+        headers: {
+            authorization: `Bearer ${await getAuthToken()}`,
         }
-    );
+    });
 
     return res.json();
 };
 
 // Add pet to wishlist
 export const addToWishlist = async (petId) => {
-    const res = await fetch("http://localhost:5000/wishlist", {
+    const res = await fetch(`${API_URL}/wishlist`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
@@ -149,7 +147,7 @@ export const addToWishlist = async (petId) => {
 
 // Get logged-in user's wishlist
 export const getWishlist = async () => {
-    const res = await fetch("http://localhost:5000/wishlist", {
+    const res = await fetch(`${API_URL}/wishlist`, {
         headers: {
             authorization: `Bearer ${await getAuthToken()}`,
         },
@@ -161,7 +159,7 @@ export const getWishlist = async () => {
 
 // Remove pet from wishlist
 export const removeFromWishlist = async (petId) => {
-    const res = await fetch(`http://localhost:5000/wishlist/${petId}`, {
+    const res = await fetch(`${API_URL}/wishlist/${petId}`, {
         method: "DELETE",
         headers: {
             authorization: `Bearer ${await getAuthToken()}`,

@@ -25,7 +25,7 @@ const AddPetForm = () => {
       const formData = new FormData(form);
       const data = Object.fromEntries(formData.entries());
 
-      const res = await fetch("http://localhost:5000/all-pets", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/all-pets`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

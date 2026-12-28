@@ -37,14 +37,17 @@ const AdoptionForm = ({ pet }) => {
       data.status = "Pending";
       data.userId = session?.user?.id;
 
-      const res = await fetch("http://localhost:5000/adoption-requests", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          authorization: `Bearer ${await getAuthToken()}`,
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/adoption-requests`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            authorization: `Bearer ${await getAuthToken()}`,
+          },
+          body: JSON.stringify(data),
         },
-        body: JSON.stringify(data),
-      });
+      );
 
       const result = await res.json();
 
