@@ -119,3 +119,40 @@ export const cancelAdoptionRequest = async (id) => {
     return res.json();
 };
 
+// Add pet to wishlist
+export const addToWishlist = async (petId) => {
+    const res = await fetch("http://localhost:5000/wishlist", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            authorization: `Bearer ${await getAuthToken()}`,
+        },
+        body: JSON.stringify({ petId }),
+    });
+
+    return res.json();
+};
+
+// Get logged-in user's wishlist
+export const getWishlist = async () => {
+    const res = await fetch("http://localhost:5000/wishlist", {
+        headers: {
+            authorization: `Bearer ${await getAuthToken()}`,
+        },
+        cache: "no-store",
+    });
+
+    return res.json();
+};
+
+// Remove pet from wishlist
+export const removeFromWishlist = async (petId) => {
+    const res = await fetch(`http://localhost:5000/wishlist/${petId}`, {
+        method: "DELETE",
+        headers: {
+            authorization: `Bearer ${await getAuthToken()}`,
+        },
+    });
+
+    return res.json();
+};

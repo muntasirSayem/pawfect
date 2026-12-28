@@ -1,6 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import { Button, Card, Chip } from "@heroui/react";
 import Image from "next/image";
+import WishlistButton from "./WishlistButton";
 
 const PetCard = ({ pet }) => {
   const {
@@ -28,6 +31,9 @@ const PetCard = ({ pet }) => {
         >
           {status === "Adopted" ? "Adopted" : "Available"}
         </Chip>
+
+        {/* Wishlist button */}
+        <WishlistButton petId={_id} />
 
         <Image
           src={imageUrl}

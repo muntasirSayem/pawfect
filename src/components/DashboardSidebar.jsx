@@ -52,6 +52,21 @@ const DashboardSidebar = () => {
           My Listings
         </Link>
       </li>
+
+      {/* My Wishlist */}
+      <li>
+        <Link
+          href="/dashboard/my-wishlist"
+          onClick={() => setIsMenuOpen(false)}
+          className={`block rounded-lg px-4 py-3 transition-all duration-200 ${
+            pathname === "/dashboard/my-wishlist"
+              ? "bg-white dark:bg-gray-200 text-[#29483C] font-semibold shadow-md"
+              : "text-white hover:bg-white/10"
+          }`}
+        >
+          My Wishlist
+        </Link>
+      </li>
     </>
   );
 
@@ -80,7 +95,7 @@ const DashboardSidebar = () => {
         <ul className="flex flex-col gap-3">{navLinks}</ul>
       </aside>
 
-      {/* Mobile Sidebar - Opens from Left */}
+      {/* Mobile Sidebar */}
       {isMenuOpen && (
         <>
           <div

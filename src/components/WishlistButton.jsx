@@ -1,0 +1,81 @@
+"use client";
+
+import { Button } from "@heroui/react";
+import { Heart } from "@gravity-ui/icons";
+import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
+import { addToWishlist, getWishlist, removeFromWishlist } from "@/lib/actions";
+
+const WishlistButton = ({ petId }) => {
+  const [isLoading, setIsLoading] = useState(false);
+  const [isWishlisted, setIsWishlisted] = useState(false);
+
+  // Check if pet is already in wishlist
+  useEffect(() => {
+    const checkWishlist = async () => {
+      try {
+        const wishlist = await getWishlist();
+
+        const exists = wishlist.some((item) => item.petId === petId);
+
+        setIsWishlisted(exists);
+      } catch (error) {
+        console.error("Wishlist Error:", error);
+      }
+    };
+
+    checkWishlist();
+  }, [petId]);
+
+  // Add or remove pet from wishlist
+  const handleWishlist = async () => {
+    setIsLoading(true);
+
+    try {
+      if (isWishlisted) {
+        const result = await removeFromWishlist(petId);
+
+        if (result.deletedCount > 0) {
+          setIsWishlisted(false);
+          toast.success("Pet removed from wishlist!");
+        } else {
+          toast.error("Failed to remove pet from wishlist.");
+        }
+      } else {
+        const result = await addToWishlist(petId);
+
+        if (result.message === "Pet already exists in wishlist") {
+          setIsWishlisted(true);
+          toast.error("This pet is already in your wishlist.");
+        } else if (result.insertedId) {
+          setIsWishlisted(true);
+          toast.success("Pet added to wishlist!");
+        } else {
+          toast.error("Failed to add pet to wishlist.");
+        }
+      }
+    } catch (error) {
+      toast.error("Something went wrong!");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <Button
+      isIconOnly
+      size="sm"
+      radius="full"
+      isDisabled={isLoading}
+      onPress={handleWishlist}
+      className={`absolute top-3 right-3 z-10 ${
+        isWishlisted ? "bg-red-500 text-white" : "bg-white text-red-500"
+      }`}
+      aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
+    >
+      <Heart className="size-5" />
+    </Button>
+  );
+};
+
+export default WishlistButton;

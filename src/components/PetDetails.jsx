@@ -1,6 +1,7 @@
 import { getPetDetails } from "@/lib/actions";
 import { Card, Chip } from "@heroui/react";
 import Image from "next/image";
+import WishlistButton from "@/components/WishlistButton";
 import AdoptionForm from "./AdoptionForm";
 
 const PetDetails = async ({ params }) => {
@@ -44,6 +45,9 @@ const PetDetails = async ({ params }) => {
             >
               {status === "Adopted" ? "Adopted" : "Available"}
             </Chip>
+
+            {/* Wishlist button */}
+            <WishlistButton petId={pet._id} />
           </div>
 
           <div className="mt-6">
