@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 
 // Get JWT token
-const getAuthToken = async () => {
+export const getAuthToken = async () => {
     const { token } = await auth.api.getToken({
         headers: await headers(),
     });
@@ -42,6 +42,7 @@ export const updatePet = async (id, updatedPet) => {
         method: "PATCH",
         headers: {
             "Content-Type": "application/json",
+            authorization: `Bearer ${await getAuthToken()}`,
         },
         body: JSON.stringify(updatedPet),
     });
@@ -53,6 +54,9 @@ export const updatePet = async (id, updatedPet) => {
 export const deletePet = async (id) => {
     const res = await fetch(`http://localhost:5000/all-pets/${id}`, {
         method: "DELETE",
+        headers: {
+            authorization: `Bearer ${await getAuthToken()}`,
+        }
     });
 
     return res.json();
@@ -88,6 +92,7 @@ export const updateAdoptionRequestStatus = async (id, status) => {
         method: "PATCH",
         headers: {
             "Content-Type": "application/json",
+            authorization: `Bearer ${await getAuthToken()}`,
         },
         body: JSON.stringify({ status }),
     });
@@ -113,6 +118,9 @@ export const cancelAdoptionRequest = async (id) => {
         `http://localhost:5000/adoption-requests/${id}`,
         {
             method: "DELETE",
+            headers: {
+                authorization: `Bearer ${await getAuthToken()}`,
+            }
         }
     );
 
@@ -130,7 +138,13 @@ export const addToWishlist = async (petId) => {
         body: JSON.stringify({ petId }),
     });
 
-    return res.json();
+    const result = await res.json();
+
+    if (!res.ok) {
+        throw new Error(result.message);
+    }
+
+    return result;
 };
 
 // Get logged-in user's wishlist

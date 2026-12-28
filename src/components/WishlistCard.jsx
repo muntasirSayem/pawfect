@@ -1,8 +1,14 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import { Button, Chip } from "@heroui/react";
+import WishlistButton from "./WishlistButton";
+import { useState } from "react";
 
 const WishlistCard = ({ pet }) => {
+  const [isVisible, setIsVisible] = useState(true);
+
   const {
     _id,
     petName,
@@ -15,11 +21,19 @@ const WishlistCard = ({ pet }) => {
     status,
   } = pet;
 
+  if (!isVisible) return null;
+
   return (
     <div className="flex w-full items-center gap-4 rounded-xl border border-[#29483C]/15 bg-white p-3 dark:border-gray-700 dark:bg-gray-900">
       {/* Pet image */}
       <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-lg">
-        <Image src={imageUrl} alt={petName} fill className="object-cover" />
+        <Image
+          src={imageUrl}
+          alt={petName}
+          fill
+          sizes="96px"
+          className="object-cover"
+        />
       </div>
 
       {/* Pet information */}
@@ -41,8 +55,9 @@ const WishlistCard = ({ pet }) => {
           </Chip>
         </div>
 
-        <p className="mt-1 text-xs text-default-500">
+        <p className="relative mt-1 text-xs text-default-500">
           {breed} · {age}
+          <WishlistButton petId={_id} onRemove={() => setIsVisible(false)} />
         </p>
 
         <p className="mt-1 text-xs text-default-500">
@@ -53,14 +68,16 @@ const WishlistCard = ({ pet }) => {
           {Number(adoptionFee) === 0 ? "No adoption fee" : `৳${adoptionFee}`}
         </p>
 
-        <Link href={`/all-pets/${_id}`}>
-          <Button
-            size="sm"
-            className="mt-2 bg-[#29483C] text-white dark:bg-[#ff684f]"
-          >
-            View details
-          </Button>
-        </Link>
+        <div className="mt-2 flex items-center gap-2">
+          <Link href={`/all-pets/${_id}`}>
+            <Button
+              size="sm"
+              className="bg-[#29483C] text-white dark:bg-[#ff684f]"
+            >
+              View details
+            </Button>
+          </Link>
+        </div>
       </div>
     </div>
   );

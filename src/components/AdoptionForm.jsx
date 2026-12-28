@@ -12,6 +12,7 @@ import {
 } from "@heroui/react";
 import toast from "react-hot-toast";
 import { authClient } from "@/lib/auth-client";
+import { getAuthToken } from "@/lib/actions";
 
 const AdoptionForm = ({ pet }) => {
   const { data: session } = authClient.useSession();
@@ -40,6 +41,7 @@ const AdoptionForm = ({ pet }) => {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          authorization: `Bearer ${await getAuthToken()}`,
         },
         body: JSON.stringify(data),
       });

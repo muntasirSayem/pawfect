@@ -13,6 +13,7 @@ import {
 } from "@heroui/react";
 import toast from "react-hot-toast";
 import { authClient } from "@/lib/auth-client";
+import { getAuthToken } from "@/lib/actions";
 
 const AddPetForm = () => {
   const { data: session } = authClient.useSession();
@@ -28,6 +29,7 @@ const AddPetForm = () => {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          authorization: `Bearer ${await getAuthToken()}`,
         },
         body: JSON.stringify(data),
       });
@@ -42,6 +44,7 @@ const AddPetForm = () => {
       if (res.ok) {
         toast.success("Successfully added a new pet!");
         form.reset();
+        window.location.href = "/dashboard/my-listings";
       } else {
         toast.error("Failed to add a new pet!");
       }

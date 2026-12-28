@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { addToWishlist, getWishlist, removeFromWishlist } from "@/lib/actions";
 
-const WishlistButton = ({ petId }) => {
+const WishlistButton = ({ petId, onRemove }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [isWishlisted, setIsWishlisted] = useState(false);
 
@@ -38,11 +38,19 @@ const WishlistButton = ({ petId }) => {
         if (result.deletedCount > 0) {
           setIsWishlisted(false);
           toast.success("Pet removed from wishlist!");
+          onRemove?.();
         } else {
           toast.error("Failed to remove pet from wishlist.");
         }
       } else {
         const result = await addToWishlist(petId);
+
+        if (
+          result.message === "Pet owners cannot add their own pets to wishlist!"
+        ) {
+          toast.error(result.message);
+          return;
+        }
 
         if (result.message === "Pet already exists in wishlist") {
           setIsWishlisted(true);
@@ -55,7 +63,7 @@ const WishlistButton = ({ petId }) => {
         }
       }
     } catch (error) {
-      toast.error("Something went wrong!");
+      toast.error(error.message || "Something went wrong!");
     } finally {
       setIsLoading(false);
     }
