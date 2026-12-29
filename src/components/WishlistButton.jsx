@@ -57,6 +57,11 @@ const WishlistButton = ({ petId, onRemove }) => {
           return;
         }
 
+        if (result.message === "This pet is already adopted.") {
+          toast.error(result.message);
+          return;
+        }
+
         if (result.message === "Pet already exists in wishlist") {
           setIsWishlisted(true);
           toast.error("This pet is already in your wishlist.");
