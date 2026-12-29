@@ -17,12 +17,21 @@ import toast from "react-hot-toast";
 
 const RegisterPage = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const [isConfirmVisible, setIsConfirmVisible] = useState(false);
+  const [password, setPassword] = useState("");
 
   const handleRegister = async (e) => {
     e.preventDefault();
+
     const form = e.currentTarget;
     const formData = new FormData(form);
     const user = Object.fromEntries(formData.entries());
+
+    // Check whether both passwords match
+    if (user.password !== user.confirmPassword) {
+      toast.error("Passwords do not match.");
+      return;
+    }
 
     const { data, error } = await authClient.signUp.email({
       name: user.name,
@@ -90,12 +99,13 @@ const RegisterPage = () => {
               <FieldError />
             </TextField>
 
+            {/* Password field */}
             <TextField
               name="password"
               type="password"
               isRequired
               validate={(value) => {
-                if (value.length < 8) return "At least 8 characters required.";
+                if (value.length < 6) return "At least 6 characters required.";
                 if (!/[A-Z]/.test(value)) return "Include an uppercase letter.";
                 if (!/[a-z]/.test(value)) return "Include a lowercase letter.";
                 return null;
@@ -104,8 +114,10 @@ const RegisterPage = () => {
               <Label>Password</Label>
               <InputGroup fullWidth>
                 <InputGroup.Input
-                  placeholder="At least 8 characters"
+                  placeholder="At least 6 characters"
                   type={isVisible ? "text" : "password"}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
                   className="w-full h-10"
                 />
                 <InputGroup.Suffix className="pe-0">
@@ -129,8 +141,48 @@ const RegisterPage = () => {
             </TextField>
 
             <p className="text-xs text-default-500 -mt-2">
-              8+ characters, uppercase and lowercase.
+              6+ characters, uppercase and lowercase.
             </p>
+
+            {/* Confirm Password field */}
+            <TextField
+              name="confirmPassword"
+              type="password"
+              isRequired
+              validate={(value) => {
+                if (value.length < 6) return "At least 6 characters required.";
+                if (value !== password) return "Passwords do not match.";
+                return null;
+              }}
+            >
+              <Label>Confirm Password</Label>
+              <InputGroup fullWidth>
+                <InputGroup.Input
+                  placeholder="Re-enter your password"
+                  type={isConfirmVisible ? "text" : "password"}
+                  className="w-full h-10"
+                />
+                <InputGroup.Suffix className="pe-0">
+                  <Button
+                    isIconOnly
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    aria-label={
+                      isConfirmVisible ? "Hide password" : "Show password"
+                    }
+                    onPress={() => setIsConfirmVisible((prev) => !prev)}
+                  >
+                    {isConfirmVisible ? (
+                      <Eye className="size-4" />
+                    ) : (
+                      <EyeSlash className="size-4" />
+                    )}
+                  </Button>
+                </InputGroup.Suffix>
+              </InputGroup>
+              <FieldError />
+            </TextField>
 
             <Button
               type="submit"
