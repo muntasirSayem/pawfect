@@ -13,6 +13,10 @@ export async function proxy(request) {
         return NextResponse.redirect(new URL("/auth/login", request.url));
     }
 
+    if (!session && pathname.startsWith("/all-pets/")) {
+        return NextResponse.redirect(new URL("/auth/login", request.url));
+    }
+
     if (
         session &&
         (pathname === "/auth/login" || pathname === "/auth/register")
@@ -25,6 +29,7 @@ export async function proxy(request) {
 
 export const config = {
     matcher: [
+        "/all-pets/:path*",
         "/dashboard",
         "/dashboard/:path*",
         "/auth/login",

@@ -3,19 +3,24 @@
 import { Button } from "@heroui/react";
 import { Heart } from "@gravity-ui/icons";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import toast from "react-hot-toast";
+import { authClient } from "@/lib/auth-client";
 import { addToWishlist, getWishlist, removeFromWishlist } from "@/lib/actions";
 
 const WishlistButton = ({ petId, onRemove }) => {
+  const { data: session, isPending } = authClient.useSession();
+
   const [isLoading, setIsLoading] = useState(false);
   const [isWishlisted, setIsWishlisted] = useState(false);
 
-  // Check if pet is already in wishlist
+  // Check wishlist only when user is logged in
   useEffect(() => {
+    if (isPending || !session) return;
+
     const checkWishlist = async () => {
       try {
         const wishlist = await getWishlist();
-
         const exists = wishlist.some((item) => item.petId === petId);
 
         setIsWishlisted(exists);
@@ -25,7 +30,7 @@ const WishlistButton = ({ petId, onRemove }) => {
     };
 
     checkWishlist();
-  }, [petId]);
+  }, [petId, session, isPending]);
 
   // Add or remove pet from wishlist
   const handleWishlist = async () => {
@@ -69,13 +74,13 @@ const WishlistButton = ({ petId, onRemove }) => {
     }
   };
 
-  return (
+  const wishlistButton = (
     <Button
       isIconOnly
       size="sm"
       radius="full"
-      isDisabled={isLoading}
-      onPress={handleWishlist}
+      isDisabled={isLoading || isPending}
+      onPress={session ? handleWishlist : undefined}
       className={`absolute top-3 right-3 z-10 ${
         isWishlisted ? "bg-red-500 text-white" : "bg-white text-red-500"
       }`}
@@ -84,6 +89,13 @@ const WishlistButton = ({ petId, onRemove }) => {
       <Heart className="size-5" />
     </Button>
   );
+
+  // Redirect logged-out users to login
+  if (!isPending && !session) {
+    return <Link href="/auth/login">{wishlistButton}</Link>;
+  }
+
+  return wishlistButton;
 };
 
 export default WishlistButton;
