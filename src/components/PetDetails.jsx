@@ -3,6 +3,8 @@ import { Card, Chip } from "@heroui/react";
 import Image from "next/image";
 import WishlistButton from "@/components/WishlistButton";
 import AdoptionForm from "./AdoptionForm";
+import Link from "next/link";
+import { ArrowLeft } from "@gravity-ui/icons";
 
 const PetDetails = async ({ params }) => {
   const pet = await getPetDetails(params);
@@ -24,6 +26,15 @@ const PetDetails = async ({ params }) => {
 
   return (
     <div className="min-h-screen bg-[#faf8ef] dark:bg-gray-950 px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mb-5 max-w-6xl mx-auto">
+        <Link
+          href="/all-pets"
+          aria-label="Back to My Listings"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#24483d]/15 dark:border-gray-700 bg-white dark:bg-gray-900 text-[#24483d] dark:text-white transition hover:bg-[#24483d] hover:text-white dark:hover:bg-[#ff684f]"
+        >
+          <ArrowLeft size={20} />
+        </Link>
+      </div>
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 lg:grid-cols-2">
         <div>
           <div className="relative aspect-square w-full overflow-hidden rounded-2xl">
