@@ -15,9 +15,16 @@ export const getAuthToken = async () => {
     return token;
 };
 
-// Get all pets
-export const getAllPets = async () => {
-    const res = await fetch(`${API_URL}/all-pets`);
+// Get all pets with search, species filter and sorting
+export const getAllPets = async (search = "", species = "", sort = "") => {
+    const params = new URLSearchParams();
+
+    if (search) params.append("search", search);
+    if (species) params.append("species", species);
+    if (sort) params.append("sort", sort);
+
+    const res = await fetch(`${API_URL}/all-pets?${params.toString()}`);
+
     return res.json();
 };
 
