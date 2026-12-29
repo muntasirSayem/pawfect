@@ -154,7 +154,10 @@ export const getWishlist = async () => {
         cache: "no-store",
     });
 
-    return res.json();
+    const result = await res.json();
+
+    // Return wishlist array only
+    return Array.isArray(result) ? result : [];
 };
 
 // Remove pet from wishlist
