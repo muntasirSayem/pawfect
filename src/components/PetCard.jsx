@@ -56,7 +56,7 @@ const PetCard = ({ pet }) => {
         <p className="text-xs text-default-500 mt-1">{breed}</p>
 
         <div className="flex items-center gap-2 mt-3 text-xs text-default-500">
-          <span>{gender}</span>
+          <span>{gender?.charAt(0).toUpperCase() + gender?.slice(1)}</span>
           <span>·</span>
           <span>{location}</span>
         </div>
