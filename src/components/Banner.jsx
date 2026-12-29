@@ -28,7 +28,7 @@ const Banner = () => {
             radius="sm"
             size="md"
           >
-            Explore pets <span className="ml-2">→</span>
+            Adopt Now <span className="ml-2">→</span>
           </Button>
         </Link>
 
