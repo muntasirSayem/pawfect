@@ -33,9 +33,6 @@ export const getPetDetails = async (params) => {
     const { id } = await params;
 
     const res = await fetch(`${API_URL}/all-pets/${id}`, {
-        headers: {
-            authorization: `Bearer ${await getAuthToken()}`,
-        }
     });
 
     return res.json();
